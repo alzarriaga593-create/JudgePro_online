@@ -1,1 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culturismo - JudgePro</title>
+<link rel="stylesheet" href="../../core/theme.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
 
+<script src="../../core/layout.js"></script>
+<script>renderHeader("Culturismo - Mis Competencias");</script>
+
+<main style="max-width:1000px; margin:0 auto; padding:0 16px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <p style="color:#6B7A8F; margin:0;">Tus competencias guardadas. Crea una nueva o entra a una existente.</p>
+    <button class="btn btn-crear" onclick="crearCompetencia()">+ Crear Competencia</button>
+  </div>
+
+  <div id="lista-competencias">
+    <div class="card" style="text-align:center; color:#6B7A8F;">
+      Todavía no tienes competencias. Crea la primera.
+    </div>
+  </div>
+
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+    <a href="configuracion.html" class="btn" style="background:#7C5CFF; text-decoration:none;">Configuración</a>
+    <a href="base_de_datos.html" class="btn" style="background:#00C2A8; text-decoration:none;">Base de Datos</a>
+    <a href="pesaje.html" class="btn btn-editar" style="text-decoration:none;">Pesaje</a>
+    <a href="listado-categorias.html" class="btn" style="background:#0B1A2E; text-decoration:none;">Listado Categorías</a>
+  </div>
+</main>
+
+<script>
+function crearCompetencia(){
+  const nombre = prompt("Nombre de la competencia:");
+  if(!nombre) return;
+  alert("Competencia '" + nombre + "' creada. Luego la conectamos a Supabase.");
+}
+</script>
+
+</body>
+</html>
