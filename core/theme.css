@@ -1,1 +1,47 @@
+:root {
+  --judge: #0B1A2E;
+  --pro: #00ABE8;
+  --fondo: #F6F7F9;
+  --blanco: #FFFFFF;
+  --texto: #0B1A2E;
+  --gris: #6B7A8F;
 
+  /* Botones - colores vivos */
+  --crear: #00ABE8;
+  --editar: #FF8A00;
+  --eliminar: #FF3B30;
+  --cargar: #7C5CFF;
+  --importar: #00C2A8;
+  --exportar: #22C55E;
+  --imprimir: #2F3A4A;
+  --copiar: #7DD3FC;
+
+  --radio: 12px;
+  --sombra: 0 4px 16px rgba(11,26,46,0.06);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  margin: 0;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radio);
+  padding: 10px 18px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-crear { background: var(--crear); }
+.btn-editar { background: var(--editar); }
+.btn-eliminar { background: var(--eliminar); }
+
+.card {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+}
