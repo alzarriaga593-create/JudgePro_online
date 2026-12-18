@@ -3,38 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JudgePro - Plataforma</title>
-<link rel="stylesheet" href="core/theme.css">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<title>JudgePro</title>
+<style>
+  body{font-family:system-ui,Arial;background:#f1f5f9;margin:0;padding:20px}
+  .card{max-width:900px;margin:0 auto;background:white;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .logo{width:150px;display:block;margin:0 auto 10px}
+  .top{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+  .top a{text-decoration:none;background:#0f172a;color:white;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
+  .top a.green{background:#16a34a}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .sport{border:1px solid #e2e8f0;border-radius:12px;padding:16px;text-align:center;text-decoration:none;color:#0f172a}
+  .sport b{font-size:18px}
+  .sport span{color:#64748b;font-size:13px;display:block;margin-top:4px}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<div class="card">
+  <!-- SOLO LOGO, SIN TEXTO JUDGEPRO -->
+  <img src="assets/logo.png" class="logo" alt="JudgePro">
 
-<header style="background:white; padding:16px 24px; display:flex; justify-content:space-between; align-items:center;">
-  <div style="display:flex; align-items:center; gap:10px;">
-    <img src="assets/logo.png" alt="JudgePro" style="height:38px;">
-    <span style="font-weight:800; font-size:22px;"><span style="color:#0B1A2E;">Judge</span><span style="color:#00ABE8;">Pro</span></span>
-  </div>
-  <a href="deportes/deportes.html" class="btn btn-crear" style="text-decoration:none;">Entrar a Deportes</a>
-</header>
-
-<main style="max-width:1000px; margin:32px auto; padding:0 16px;">
-  <div class="card" style="text-align:center; padding:40px 20px;">
-    <h1 style="font-size:32px; margin:0;">Plataforma <span style="color:#00ABE8;">JudgePro</span></h1>
-    <p style="color:#6B7A8F;">Módulo Base - Admin, Web, Cuenta Cliente y Deportes en un solo lugar.</p>
-    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
-      <a href="admin/admin.html" class="btn" style="background:#0B1A2E; text-decoration:none;">Admin</a>
-      <a href="web/web_judgepro.html" class="btn btn-crear" style="text-decoration:none;">Web JudgePro</a>
-      <a href="cliente/cuenta_cliente.html" class="btn" style="background:#7C5CFF; text-decoration:none;">Mi Cuenta</a>
-      <a href="deportes/deportes.html" class="btn" style="background:#00C2A8; text-decoration:none;">Deportes</a>
-    </div>
+  <div class="top">
+    <a href="admin.html">Admin</a>
+    <a href="login.html" class="green">Mi Cuenta</a>
+    <a href="#deportes">Deportes</a>
   </div>
 
-  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:16px;">
-    <div class="card"><h3>🏋️ Culturismo</h3><p style="color:#6B7A8F;">Módulo I - Activo</p><a href="modules/culturismo/culturismo.html" class="btn btn-crear" style="text-decoration:none; display:inline-block; margin-top:10px;">Entrar</a></div>
-    <div class="card"><h3>🏋️ Powerlifting</h3><p style="color:#6B7A8F;">Próximamente</p></div>
-    <div class="card"><h3>⚽ Fútbol</h3><p style="color:#6B7A8F;">Próximamente</p></div>
+  <div id="deportes" class="grid">
+    <a class="sport" href="modules/culturismo/culturismo.html"><b>🏋️ Culturismo</b><span>Ver categorías</span></a>
+    <a class="sport" href="modules/culturismo/culturismo.html"><b>🏊 Natación</b><span>Próximamente</span></a>
+    <a class="sport" href="modules/culturismo/culturismo.html"><b>🤸 Gimnasia</b><span>Próximamente</span></a>
+    <a class="sport" href="modules/culturismo/culturismo.html"><b>🥋 Artes Marciales</b><span>Próximamente</span></a>
   </div>
-</main>
-
+</div>
 </body>
 </html>
