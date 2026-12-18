@@ -1,1 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuración - Culturismo</title>
+<link rel="stylesheet" href="../../core/theme.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
 
+<script src="../../core/layout.js"></script>
+<script>renderHeader("Configuración - Culturismo");</script>
+
+<main style="max-width:800px; margin:0 auto; padding:0 16px;">
+  <div class="card">
+    <h3 style="margin-top:0;">Datos del Evento</h3>
+    <label>Nombre del evento</label><br>
+    <input id="nombre" placeholder="Ej: Mr. Ecuador 2026" style="width:100%; padding:10px; border-radius:12px; border:1px solid #E5E7EB; margin:6px 0 12px 0;"><br>
+    <label>Fecha</label><br>
+    <input type="date" id="fecha" style="width:100%; padding:10px; border-radius:12px; border:1px solid #E5E7EB; margin:6px 0 12px 0;"><br>
+    <label>Logo del evento</label><br>
+    <input type="file" id="logo" style="margin:6px 0 12px 0;"><br>
+    <label>Modo</label><br>
+    <select id="modo" style="width:100%; padding:10px; border-radius:12px; border:1px solid #E5E7EB; margin:6px 0 16px 0;">
+      <option value="categorias">Categorías</option>
+      <option value="absoluto">Absoluto</option>
+    </select>
+    <button class="btn btn-crear" onclick="guardar()">Guardar Configuración</button>
+  </div>
+</main>
+
+<script>
+function guardar(){
+  alert("Config guardada: " + document.getElementById('nombre').value + " - Luego la conectamos a Supabase.");
+}
+</script>
+
+</body>
+</html>
