@@ -14,7 +14,7 @@ nav a:hover{color:#00ABE8}
 .carousel{position:relative;width:100%;height:520px;overflow:hidden;background:#0B1A2E}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
 .slide.active{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:top center}
 .slide-text{position:absolute;left:5%;bottom:70px;color:#fff;max-width:600px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 .slide-text h1{font-family:'Manrope',sans-serif;font-size:48px;line-height:1.1}
 .slide-text p{margin-top:10px;font-size:18px;color:#fff;font-weight:600}
