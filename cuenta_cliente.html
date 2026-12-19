@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JudgePro - Mi Cuenta</title>
+<link rel="stylesheet" href="core/theme.css">
+</head>
+<body class="web">
 
+<header class="web-header">
+  <a href="index.html"><img src="assets/logo.png" alt="JudgePro" class="web-logo"></a>
+  <nav class="web-nav">
+    <a href="index.html#deportes">DEPORTES</a>
+    <a href="index.html#planes">PLANES</a>
+    <a href="index.html#quienes">QUIÉNES SOMOS</a>
+    <a href="index.html#contacto">CONTACTO</a>
+    <a href="cuenta_cliente.html" class="btn-cuenta">MI CUENTA</a>
+    <a href="#" class="btn-admin">ADMIN</a>
+  </nav>
+</header>
+
+<main class="web-main">
+  <div class="cuenta-wrap">
+    <div class="cuenta-head">
+      <h1>Mi Cuenta</h1>
+      <p>Ingresa para gestionar tus campeonatos, inscripciones y resultados.</p>
+    </div>
+
+    <div class="cuenta-tabs">
+      <button class="tab active" onclick="showTab('login',this)">INICIAR SESIÓN</button>
+      <button class="tab" onclick="showTab('registro',this)">CREAR CUENTA</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="tab-login" class="card cuenta-card">
+      <label>CORREO ELECTRÓNICO</label>
+      <input type="email" id="login-correo" placeholder="tu@correo.com">
+      <label>CONTRASEÑA</label>
+      <input type="password" id="login-pass" placeholder="Tu contraseña">
+      <button class="btn-primary-full" onclick="login()">INGRESAR</button>
+      <p class="cuenta-link"><a href="#" onclick="alert('Próximamente: recuperar contraseña')">¿Olvidaste tu contraseña?</a></p>
+      <p id="login-msg" class="msg-ok"></p>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="tab-registro" class="card cuenta-card" style="display:none">
+      <label>NOMBRE COMPLETO</label>
+      <input type="text" id="reg-nombre" placeholder="Ej: Fernando Arriaga">
+      <label>CORREO ELECTRÓNICO</label>
+      <input type="email" id="reg-correo" placeholder="tu@correo.com">
+      <label>¿QUÉ ERES EN JUDGEPRO?</label>
+      <select id="reg-rol">
+        <option value="">Selecciona...</option>
+        <option>ORGANIZADOR</option>
+        <option>ATLETA</option>
+        <option>JUEZ</option>
+      </select>
+      <label>CONTRASEÑA</label>
+      <input type="password" id="reg-pass" placeholder="Crea una contraseña">
+      <button class="btn-primary-full" onclick="registro()">CREAR MI CUENTA</button>
+      <p id="reg-msg" class="msg-ok"></p>
+    </div>
+  </div>
+</main>
+
+<footer class="web-footer">Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
+
+<script>
+function showTab(id,btn){
+  document.getElementById('tab-login').style.display = id==='login' ? 'block' : 'none';
+  document.getElementById('tab-registro').style.display = id==='registro' ? 'block' : 'none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+function login(){
+  const c=document.getElementById('login-correo').value;
+  const p=document.getElementById('login-pass').value;
+  if(!c || !p){ alert('Llena correo y contraseña'); return; }
+  document.getElementById('login-msg').innerText='✅ Bienvenido a JudgePro. Próximamente: tu panel.';
+}
+function registro(){
+  const n=document.getElementById('reg-nombre').value;
+  const c=document.getElementById('reg-correo').value;
+  const r=document.getElementById('reg-rol').value;
+  const p=document.getElementById('reg-pass').value;
+  if(!n || !c || !r || !p){ alert('Llena todos los campos'); return; }
+  document.getElementById('reg-msg').innerText='✅ Cuenta creada como '+r+'. Ya puedes iniciar sesión.';
+}
+</script>
+</body>
+</html>
