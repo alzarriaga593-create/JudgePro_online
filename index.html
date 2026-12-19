@@ -1,1 +1,42 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JudgePro - Easy Judging for Bodybuilding</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/web.css">
+</head>
+<body>
+<header>
+  <div><div class="logo"><span class="judge">Judge</span><span class="pro">Pro</span></div><div class="tagline">Easy Judging for Bodybuilding</div></div>
+  <nav>
+    <a href="#deportes">DEPORTES</a>
+    <a href="#planes">PLANES</a>
+    <a href="#quienes">QUIÉNES SOMOS</a>
+    <a href="#contacto">CONTACTO</a>
+    <a href="#" class="btn-cuenta">MI CUENTA</a>
+    <a href="#" class="btn-admin">ADMIN</a>
+  </nav>
+</header>
+<div class="carousel" id="carousel">
+  <div class="slide active"><img src="img/culturismo.jpg" alt="Culturismo"><div class="slide-text"><h1>CULTURISMO</h1><p>Organiza tu campeonato con puntajes claros y en vivo.</p><a href="#planes">Ver Planes</a></div></div>
+  <div class="slide"><img src="img/powerlifting.jpg" alt="Powerlifting"><div class="slide-text"><h1>POWERLIFTING</h1><p>Cada intento cuenta. Resultados al instante.</p><a href="#planes">Ver Planes</a></div></div>
+  <div class="slide"><img src="img/artes.jpg" alt="Artes Marciales"><div class="slide-text"><h1>ARTES MARCIALES</h1><p>Juzgamiento justo, transparente y sin dudas.</p><a href="#planes">Ver Planes</a></div></div>
+  <div class="slide"><img src="img/futbol.jpg" alt="Fútbol"><div class="slide-text"><h1>FÚTBOL</h1><p>Torneos ordenados, tablas y resultados en vivo.</p><a href="#planes">Ver Planes</a></div></div>
+  <div class="dots" id="dots"></div>
+</div>
+<section id="deportes"><div class="card"><h2>Deportes</h2><p>JudgePro está diseñado para campeonatos reales, en tarima y en cancha.</p><div class="deportes"><div class="deporte"><b>Culturismo</b><span>Categorías y puntajes</span></div><div class="deporte"><b>Powerlifting</b><span>Intentos y totales</span></div><div class="deporte"><b>Artes Marciales</b><span>Combates y puntos</span></div><div class="deporte"><b>Fútbol</b><span>Torneos y tablas</span></div></div></div></section>
+<section id="quienes" style="padding-top:0"><div class="card"><h2>Quiénes Somos</h2><p><b>JudgePro es una plataforma ecuatoriana para la organización y juzgamiento de campeonatos deportivos.</b></p><br><p>Centralizamos inscripciones, categorías, puntajes y resultados en un solo sistema, con información en vivo y transparente para organizadores, jueces y atletas.</p><br><p>Trabajamos con Culturismo, Powerlifting, Artes Marciales y Fútbol.</p></div></section>
+<section id="planes" style="padding-top:0"><div class="card" style="text-align:center"><h2>Planes</h2><p>Próximamente. Estamos preparando los planes de suscripción para organizadores.</p><br><p>¿Quieres ser de los primeros? Escríbenos por WhatsApp.</p></div></section>
+<section id="contacto" style="padding-top:0"><div class="card"><h2>Contacto</h2><p>¿Organizas un campeonato? Hablemos.</p><div class="contacto"><a class="green" href="https://wa.me/593987144752" target="_blank">WhatsApp: 0987144752</a><a href="https://wa.me/593987144752" target="_blank">Quito - Ecuador</a></div></div></section>
+<footer>Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
+<script>
+  const slides=document.querySelectorAll('.slide');const dotsBox=document.getElementById('dots');let current=0;
+  slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>show(i);dotsBox.appendChild(d);});
+  const dots=document.querySelectorAll('.dot');
+  function show(n){slides[current].classList.remove('active');dots[current].classList.remove('active');current=n;slides[current].classList.add('active');dots[current].classList.add('active');}
+  setInterval(()=>{show((current+1)%slides.length)},5000);
+</script>
+</body>
+</html>
