@@ -3,38 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JudgePro</title>
+<title>JudgePro - Compite. Juzga. Gana.</title>
 <style>
-  body{font-family:system-ui,Arial;background:#f1f5f9;margin:0;padding:20px}
-  .card{max-width:900px;margin:0 auto;background:white;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-  .logo{width:150px;display:block;margin:0 auto 10px}
-  .top{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
-  .top a{text-decoration:none;background:#0f172a;color:white;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
-  .top a.green{background:#16a34a}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-  .sport{border:1px solid #e2e8f0;border-radius:12px;padding:16px;text-align:center;text-decoration:none;color:#0f172a}
-  .sport b{font-size:18px}
-  .sport span{color:#64748b;font-size:13px;display:block;margin-top:4px}
-  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  body{background:#e8e8e8;color:#111}
+  /* MENU */
+  header{position:sticky;top:0;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;z-index:100}
+  .logo{font-size:24px;font-weight:900;letter-spacing:1px}
+  .logo span{color:#f5c518}
+  nav{display:flex;gap:28px;align-items:center}
+  nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.5px}
+  nav a:hover{color:#f5c518}
+  .btn-cuenta{background:#f5c518;color:#111;padding:9px 16px;border-radius:20px}
+  .btn-admin{border:1px solid #fff;padding:8px 14px;border-radius:20px}
+  /* CARRUSEL */
+  .carousel{position:relative;width:100%;height:520px;overflow:hidden;background:#000}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+  .slide.active{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover}
+  .slide-text{position:absolute;left:5%;bottom:70px;color:#fff;max-width:600px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .slide-text h1{font-size:48px;line-height:1.1}
+  .slide-text p{margin-top:10px;font-size:18px}
+  .slide-text a{display:inline-block;margin-top:18px;background:#f5c518;color:#111;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:800}
+  .dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#ffffff80;cursor:pointer}
+  .dot.active{background:#f5c518}
+  /* SECCIONES */
+  section{max-width:1100px;margin:0 auto;padding:60px 5%}
+  .card{background:#fff;border-radius:18px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+  h2{font-size:32px;margin-bottom:14px}
+  p{line-height:1.6;color:#333;font-size:16px}
+  .deportes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+  .deporte{background:#111;color:#fff;padding:24px;border-radius:14px;text-align:center}
+  .deporte b{font-size:17px}
+  .deporte span{display:block;margin-top:6px;font-size:13px;color:#ccc}
+  .contacto{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .contacto a{background:#111;color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px;font-weight:700}
+  .contacto a.green{background:#25D366;color:#fff}
+  /* FOOTER */
+  footer{background:#111;color:#fff;text-align:center;padding:28px 5%;font-size:14px;line-height:1.6}
+  footer b{color:#f5c518}
+  @media(max-width:768px){.deportes{grid-template-columns:1fr 1fr}.slide-text h1{font-size:32px}.carousel{height:420px}nav{gap:14px}nav a{font-size:12px}}
 </style>
 </head>
 <body>
-<div class="card">
-  <!-- SOLO LOGO, SIN TEXTO JUDGEPRO -->
-  <img src="assets/logo.png" class="logo" alt="JudgePro">
 
-  <div class="top">
-    <a href="admin.html">Admin</a>
-    <a href="login.html" class="green">Mi Cuenta</a>
-    <a href="#deportes">Deportes</a>
-  </div>
+<header>
+  <div class="logo">JUDGE<span>PRO</span></div>
+  <nav>
+    <a href="#deportes">DEPORTES</a>
+    <a href="#planes">PLANES</a>
+    <a href="#quienes">QUIÉNES SOMOS</a>
+    <a href="#contacto">CONTACTO</a>
+    <a href="#" class="btn-cuenta">MI CUENTA</a>
+    <a href="#" class="btn-admin">ADMIN</a>
+  </nav>
+</header>
 
-  <div id="deportes" class="grid">
-    <a class="sport" href="modules/culturismo/culturismo.html"><b>🏋️ Culturismo</b><span>Ver categorías</span></a>
-    <a class="sport" href="modules/culturismo/culturismo.html"><b>🏊 Natación</b><span>Próximamente</span></a>
-    <a class="sport" href="modules/culturismo/culturismo.html"><b>🤸 Gimnasia</b><span>Próximamente</span></a>
-    <a class="sport" href="modules/culturismo/culturismo.html"><b>🥋 Artes Marciales</b><span>Próximamente</span></a>
+<!-- CARRUSEL -->
+<div class="carousel" id="carousel">
+  <div class="slide active">
+    <img src="img/culturismo.jpg" alt="Culturismo">
+    <div class="slide-text"><h1>CULTURISMO</h1><p>Organiza tu campeonato con puntajes claros y en vivo.</p><a href="#planes">Ver Planes</a></div>
   </div>
+  <div class="slide">
+    <img src="img/powerlifting.jpg" alt="Powerlifting">
+    <div class="slide-text"><h1>POWERLIFTING</h1><p>Cada intento cuenta. Resultados al instante.</p><a href="#planes">Ver Planes</a></div>
+  </div>
+  <div class="slide">
+    <img src="img/artes.jpg" alt="Artes Marciales">
+    <div class="slide-text"><h1>ARTES MARCIALES</h1><p>Juzgamiento justo, transparente y sin dudas.</p><a href="#planes">Ver Planes</a></div>
+  </div>
+  <div class="slide">
+    <img src="img/futbol.jpg" alt="Fútbol">
+    <div class="slide-text"><h1>FÚTBOL</h1><p>Torneos ordenados, tablas y resultados en vivo.</p><a href="#planes">Ver Planes</a></div>
+  </div>
+  <div class="dots" id="dots"></div>
 </div>
+
+<!-- DEPORTES -->
+<section id="deportes">
+  <div class="card">
+    <h2>Deportes</h2>
+    <p>JudgePro está diseñado para campeonatos reales, en tarima y en cancha.</p>
+    <div class="deportes">
+      <div class="deporte"><b>Culturismo</b><span>Categorías y puntajes</span></div>
+      <div class="deporte"><b>Powerlifting</b><span>Intentos y totales</span></div>
+      <div class="deporte"><b>Artes Marciales</b><span>Combates y puntos</span></div>
+      <div class="deporte"><b>Fútbol</b><span>Torneos y tablas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIENES SOMOS -->
+<section id="quienes" style="padding-top:0">
+  <div class="card">
+    <h2>Quiénes Somos</h2>
+    <p><b>JudgePro es una plataforma ecuatoriana para la organización y juzgamiento de campeonatos deportivos.</b></p><br>
+    <p>Centralizamos inscripciones, categorías, puntajes y resultados en un solo sistema, con información en vivo y transparente para organizadores, jueces y atletas.</p><br>
+    <p>Trabajamos con Culturismo, Powerlifting, Artes Marciales y Fútbol.</p>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes" style="padding-top:0">
+  <div class="card" style="text-align:center">
+    <h2>Planes</h2>
+    <p>Próximamente. Estamos preparando los planes de suscripción para organizadores.</p><br>
+    <p>¿Quieres ser de los primeros? Escríbenos por WhatsApp.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-top:0">
+  <div class="card">
+    <h2>Contacto</h2>
+    <p>¿Organizas un campeonato? Hablemos.</p>
+    <div class="contacto">
+      <a class="green" href="https://wa.me/593987144752" target="_blank">WhatsApp: 0987144752</a>
+      <a href="https://wa.me/593987144752" target="_blank">Quito - Ecuador</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>
+  © 2026 JudgePro - Todos los derechos reservados
+</footer>
+
+<script>
+  const slides=document.querySelectorAll('.slide');
+  const dotsBox=document.getElementById('dots');
+  let current=0;
+  slides.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(i===0?' active':'');
+    d.onclick=()=>show(i);
+    dotsBox.appendChild(d);
+  });
+  const dots=document.querySelectorAll('.dot');
+  function show(n){
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current=n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  setInterval(()=>{ show((current+1)%slides.length) },5000);
+</script>
 </body>
 </html>
