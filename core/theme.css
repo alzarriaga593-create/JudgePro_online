@@ -77,3 +77,19 @@ body.web{background:#F6F7F9;color:#0B1A2E}
 .web-footer{background:#0B1A2E;color:#fff;text-align:center;padding:28px 5%;font-size:14px;line-height:1.6}
 .web-footer b{color:#00ABE8}
 @media(max-width:768px){.deportes{grid-template-columns:1fr 1fr}.slide-text h1{font-size:32px}.carousel{height:420px}.web-nav{gap:12px}.web-nav a{font-size:11px}}
+/* --- CUENTA CLIENTE --- */
+.cuenta-wrap{max-width:520px;margin:0 auto;text-align:center}
+.cuenta-head h1{font-size:32px;color:#0B1A2E}
+.cuenta-head p{color:#6B7280;margin-top:8px}
+.cuenta-tabs{display:flex;gap:10px;justify-content:center;margin:24px 0 16px}
+.tab{flex:1;padding:13px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;font-weight:800;font-size:12px;cursor:pointer;color:#0B1A2E}
+.tab.active{background:#00ABE8;color:#fff;border-color:#00ABE8}
+.cuenta-card{text-align:left}
+.cuenta-card label{display:block;font-weight:700;font-size:12px;color:#0B1A2E;margin:16px 0 7px}
+.cuenta-card label:first-child{margin-top:0}
+.cuenta-card input,.cuenta-card select{width:100%;padding:14px 15px;font-size:15px;background:#F6F7F9;color:#0B1A2E;border:1px solid #E5E7EB;border-radius:12px;outline:none}
+.cuenta-card input:focus,.cuenta-card select:focus{border-color:#00ABE8;background:#fff}
+.btn-primary-full{width:100%;padding:15px;margin-top:20px;font-size:15px;font-weight:800;background:#00ABE8;color:#fff;border:none;border-radius:999px;cursor:pointer}
+.cuenta-link{text-align:center;margin-top:14px;font-size:13px}
+.cuenta-link a{color:#00ABE8;text-decoration:none;font-weight:700}
+.msg-ok{color:#16A34A;font-weight:700;text-align:center;margin-top:12px;font-size:14px}
