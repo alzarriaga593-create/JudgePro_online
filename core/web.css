@@ -84,3 +84,154 @@ p{line-height:1.6;color:#374151;font-size:16px}
 footer{background:#0B1A2E;color:#fff;text-align:center;padding:28px 5%;font-size:14px;line-height:1.6}
 footer b{color:#00ABE8}
 @media(max-width:768px){.deportes{grid-template-columns:1fr 1fr}.slide-text h1{font-size:32px}.carousel{height:420px}nav{gap:12px}nav a{font-size:11px}}
+
+/* ===== CUENTA CLIENTE - solo para cuenta_cliente.html ===== */
+.web-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5%;
+  z-index: 100;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.web-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.web-nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.web-nav a {
+  color: #0B1A2E;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.web-nav a:hover { color: #00ABE8; }
+
+.web-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 5%;
+}
+
+.cuenta-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.cuenta-head { text-align: center; margin-bottom: 24px; }
+.cuenta-head h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 30px;
+  color: #0B1A2E;
+  margin-bottom: 8px;
+}
+.cuenta-head p { line-height: 1.6; color: #374151; font-size: 16px; }
+
+.cuenta-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: #fff;
+  padding: 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #0B1A2E;
+  box-shadow: 0 10px 30px rgba(11,26,46,.08);
+}
+
+.tab.active {
+  background: #0B1A2E;
+  color: #fff;
+}
+
+.cuenta-card label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #0B1A2E;
+  margin: 14px 0 6px;
+}
+
+.cuenta-card input,
+.cuenta-card select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  background: #F6F7F9;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.cuenta-card input:focus,
+.cuenta-card select:focus {
+  border-color: #00ABE8;
+  background: #fff;
+}
+
+.btn-primary-full {
+  width: 100%;
+  margin-top: 20px;
+  background: #00ABE8;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cuenta-link { text-align: center; margin-top: 14px; }
+.cuenta-link a {
+  color: #0B1A2E;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.cuenta-link a:hover { color: #00ABE8; }
+
+.msg-ok {
+  text-align: center;
+  margin-top: 12px;
+  font-weight: 700;
+  color: #00ABE8;
+  font-size: 14px;
+}
+
+.web-footer {
+  background: #0B1A2E;
+  color: #fff;
+  text-align: center;
+  padding: 28px 5%;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.web-footer b { color: #00ABE8; }
+
+@media(max-width:768px){
+  .web-nav { gap: 12px; }
+  .web-nav a { font-size: 11px; }
+  .web-main { padding: 30px 5%; }
+}
