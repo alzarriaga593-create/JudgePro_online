@@ -1,50 +1,61 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JudgePro - Easy Judging for Bodybuilding</title>
-<link rel="stylesheet" href="core/web.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUDGE PRO</title>
+  <link rel="stylesheet" href="core/theme.css">
+  <link rel="stylesheet" href="core/web.css">
 </head>
-<body class="web">
+<body>
 
-<header class="web-header">
-  <a href="index.html"><img src="assets/logo.png" alt="JudgePro" class="web-logo"></a>
-  <nav class="web-nav">
-    <a href="#deportes">DEPORTES</a>
-    <a href="#planes">PLANES</a>
-    <a href="#quienes">QUIÉNES SOMOS</a>
-    <a href="#contacto">CONTACTO</a>
-    <a href="#" class="btn-cuenta">MI CUENTA</a>
-    <a href="#" class="btn-admin">ADMIN</a>
+<header class="header">
+  <a href="index.html" class="logo"><img src="LOGO.PNG" alt="JUDGE PRO"></a>
+
+  <nav class="nav">
+    <div class="dropdown">
+      <button class="nav-link">DEPORTES ▾</button>
+      <div class="dropdown-menu">
+        <a href="#">Culturismo</a>
+        <a href="#">Powerlifting</a>
+        <a href="#">Artes Marciales</a>
+        <a href="#">Fútbol</a>
+      </div>
+    </div>
+
+    <a href="#planes" class="nav-link">PLANES</a>
+
+    <div class="dropdown">
+      <button class="nav-link">MI CUENTA ▾</button>
+      <div class="dropdown-menu">
+        <a href="#">Iniciar Sesión</a>
+        <a href="#">Crear Usuario</a>
+      </div>
+    </div>
+
+    <a href="admin.html" class="btn-admin">ADMIN</a>
   </nav>
 </header>
 
-<div class="carousel" id="carousel">
-  <div class="slide active"><img src="img/culturismo.jpg" alt="Culturismo"><div class="slide-text"><h1>CULTURISMO</h1><p>Organiza tu campeonato con puntajes claros y en vivo.</p><a href="#planes">Ver Planes</a></div></div>
-  <div class="slide"><img src="img/powerlifting.jpg" alt="Powerlifting"><div class="slide-text"><h1>POWERLIFTING</h1><p>Cada intento cuenta. Resultados al instante.</p><a href="#planes">Ver Planes</a></div></div>
-  <div class="slide"><img src="img/artes.jpg" alt="Artes Marciales"><div class="slide-text"><h1>ARTES MARCIALES</h1><p>Juzgamiento justo, transparente y sin dudas.</p><a href="#planes">Ver Planes</a></div></div>
-  <div class="slide"><img src="img/futbol.jpg" alt="Fútbol"><div class="slide-text"><h1>FÚTBOL</h1><p>Torneos ordenados, tablas y resultados en vivo.</p><a href="#planes">Ver Planes</a></div></div>
-  <div class="dots" id="dots"></div>
-</div>
+<main>
+  <section class="carousel">
+    <h1>Carrusel de imágenes promocionando los deportes que se pueden organizar</h1>
+    <p>Aquí van tus imágenes del carrusel</p>
+  </section>
 
-<main class="web-main">
-  <section id="deportes"><div class="card"><h2>Deportes</h2><p>JudgePro está diseñado para campeonatos reales, en tarima y en cancha.</p><div class="deportes"><div class="deporte"><b>Culturismo</b><span>Categorías y puntajes</span></div><div class="deporte"><b>Powerlifting</b><span>Intentos y totales</span></div><div class="deporte"><b>Artes Marciales</b><span>Combates y puntos</span></div><div class="deporte"><b>Fútbol</b><span>Torneos y tablas</span></div></div></div></section>
-  <section id="quienes"><div class="card"><h2>Quiénes Somos</h2><p><b>JudgePro es una plataforma ecuatoriana para la organización y juzgamiento de campeonatos deportivos.</b></p><br><p>Centralizamos inscripciones, categorías, puntajes y resultados en un solo sistema, con información en vivo y transparente para organizadores, jueces y atletas.</p></div></section>
-  <section id="planes"><div class="card text-center"><h2>Planes</h2><p>Próximamente. Estamos preparando los planes de suscripción para organizadores.</p></div></section>
-  <section id="contacto"><div class="card"><h2>Contacto</h2><p>¿Organizas un campeonato? Hablemos.</p><div class="contacto"><a class="green" href="https://wa.me/593987144752" target="_blank">WhatsApp: 0987144752</a><a href="https://wa.me/593987144752" target="_blank">Quito - Ecuador</a></div></div></section>
+  <section id="planes" class="section">
+    <h2>PLANES</h2>
+    <div class="planes-grid">
+      <div class="card">Plan 1</div>
+      <div class="card">Plan 2</div>
+      <div class="card">Plan 3</div>
+    </div>
+  </section>
 </main>
 
-<footer class="web-footer">Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
+<footer class="footer">
+  <p>Derechos / Desarrollador</p>
+</footer>
 
-<script>
-  const slides=document.querySelectorAll('.slide');
-  const dotsBox=document.getElementById('dots');
-  let c=0;
-  slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>show(i);dotsBox.appendChild(d);});
-  const dots=document.querySelectorAll('.dot');
-  function show(n){slides[c].classList.remove('active');dots[c].classList.remove('active');c=n;slides[c].classList.add('active');dots[c].classList.add('active');}
-  setInterval(()=>{show((c+1)%slides.length)},5000);
-</script>
 </body>
 </html>
