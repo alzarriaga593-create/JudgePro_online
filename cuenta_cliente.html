@@ -9,16 +9,7 @@
 </head>
 <body>
 
-<header>
-  <div class="logo">JUDGE<span>PRO</span></div>
-  <nav>
-    <a href="index.html">INICIO</a>
-    <a href="index.html#deportes">DEPORTES</a>
-    <a href="index.html#planes">PLANES</a>
-    <a href="index.html#contacto">CONTACTO</a>
-    <a href="cuenta_cliente.html" class="btn-cuenta">MI CUENTA</a>
-  </nav>
-</header>
+<div id="header"></div>
 
 <main>
   <section class="cuenta">
@@ -38,17 +29,14 @@
   </section>
 </main>
 
-<footer>
-  Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>
-  © 2026 JudgePro - Todos los derechos reservados
-</footer>
+<div id="footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="core/config.js"></script>
 <script src="core/layout.js"></script>
 <script>
   // SOLO SUPABASE - SIN localStorage, SIN /api
-  // SUPABASE_URL y SUPABASE_KEY vienen de core/config.js, Fer. No van aquí.
+  // SUPABASE_URL y SUPABASE_KEY vienen de core/config.js
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   let modoRegistro = false;
