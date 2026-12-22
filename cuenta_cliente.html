@@ -71,7 +71,7 @@
 <script src="core/config.js"></script>
 <script src="core/layout.js"></script>
 <script>
-  const sb = window.supabaseClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = window.sb;
 
   function mostrarPanel(cual){
     document.getElementById('tab-login').classList.toggle('active', cual === 'login');
