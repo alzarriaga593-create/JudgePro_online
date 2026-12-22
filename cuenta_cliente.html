@@ -23,19 +23,23 @@
     </div>
 
     <div class="cuenta-slider" id="slider">
-      <!-- PANEL 1 - LOGIN -->
+
+      <!-- PANEL 1 - INICIAR SESION -->
       <div class="cuenta-panel">
         <div class="card cuenta-card">
           <label>CORREO</label>
           <input id="correo-login" type="email" placeholder="Correo">
           <label>CONTRASEÑA</label>
-          <input id="clave-login" type="password" placeholder="Contraseña">
+          <div class="input-con-ojo">
+            <input id="clave-login" type="password" placeholder="Contraseña">
+            <button type="button" class="btn-ojo" onclick="verClave('clave-login', this)">👁️</button>
+          </div>
           <button class="btn-primary-full" onclick="entrarLogin()">ENTRAR</button>
           <p id="msg-login" class="msg"></p>
         </div>
       </div>
 
-      <!-- PANEL 2 - REGISTRO -->
+      <!-- PANEL 2 - CREAR CUENTA -->
       <div class="cuenta-panel">
         <div class="card cuenta-card">
           <label>NOMBRE COMPLETO</label>
@@ -43,21 +47,30 @@
           <label>CORREO</label>
           <input id="correo-reg" type="email" placeholder="Correo">
           <label>CONTRASEÑA</label>
-          <input id="clave-reg" type="password" placeholder="Contraseña">
+          <div class="input-con-ojo">
+            <input id="clave-reg" type="password" placeholder="Crea tu contraseña">
+            <button type="button" class="btn-ojo" onclick="verClave('clave-reg', this)">👁️</button>
+          </div>
+          <label>CONFIRMAR CONTRASEÑA</label>
+          <div class="input-con-ojo">
+            <input id="clave2-reg" type="password" placeholder="Repite tu contraseña">
+            <button type="button" class="btn-ojo" onclick="verClave('clave2-reg', this)">👁️</button>
+          </div>
           <button class="btn-primary-full" onclick="crearCuenta()">CREAR CUENTA</button>
           <p id="msg-reg" class="msg"></p>
         </div>
       </div>
+
     </div>
   </section>
 </main>
 
 <div id="footer"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="core/config.js"></script>
 <script src="core/layout.js"></script>
 <script>
-  // SOLO 1 VEZ - Si config.js ya lo creó, usamos ese. Si no, lo creamos.
   const sb = window.supabaseClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   function mostrarPanel(cual){
@@ -106,7 +119,6 @@
       msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
     }catch(e){ msg.innerText='Error: ' + e.message; }
   }
-</script>
 </script>
 </body>
 </html>
