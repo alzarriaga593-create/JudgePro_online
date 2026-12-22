@@ -53,18 +53,24 @@
 </main>
 
 <div id="footer"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="core/config.js"></script>
 <script src="core/layout.js"></script>
 <script>
-  // SOLO SUPABASE - SIN localStorage, SIN /api
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // SOLO 1 VEZ - Si config.js ya lo creó, usamos ese. Si no, lo creamos.
+  const sb = window.supabaseClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   function mostrarPanel(cual){
     document.getElementById('tab-login').classList.toggle('active', cual === 'login');
     document.getElementById('tab-registro').classList.toggle('active', cual === 'registro');
     document.getElementById('slider').classList.toggle('mostrar-registro', cual === 'registro');
+  }
+
+  function verClave(id, btn){
+    const input = document.getElementById(id);
+    const ver = input.type === 'password';
+    input.type = ver ? 'text' : 'password';
+    btn.innerText = ver ? '🙈' : '👁️';
   }
 
   async function entrarLogin(){
@@ -73,40 +79,34 @@
     const msg = document.getElementById('msg-login');
     if(!correo || !clave){ msg.innerText='Llena correo y contraseña'; return; }
     msg.innerText='Cargando...';
-    const { error } = await supabaseClient.auth.signInWithPassword({ email: correo, password: clave });
+    const { error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
     if(error){ msg.innerText = error.message; return; }
     msg.innerText='Bienvenido. Entrando...';
     setTimeout(()=>{ window.location.href = "panel.html"; }, 800);
   }
-async function crearCuenta(){
-  const nombre = document.getElementById('nombre-reg').value.trim();
-  const correo = document.getElementById('correo-reg').value.trim();
-  const clave = document.getElementById('clave-reg').value;
-  const msg = document.getElementById('msg-reg');
-  if(!nombre || !correo || !clave){ msg.innerText='Llena todos los campos'; return; }
-  msg.innerText='Creando cuenta...';
-  try{
-    const { data, error } = await supabaseClient.auth.signUp({ email: correo, password: clave });
-    console.log('signUp data:', data);
-    console.log('signUp error:', error);
-    if(error){ msg.innerText = 'Error registro: ' + error.message; return; }
-    if(!data.user){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; return; }
 
-    const { error: errorPerfil } = await supabaseClient.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
-    console.log('errorPerfil:', errorPerfil);
-    if(errorPerfil){ msg.innerText = 'Error perfil: ' + errorPerfil.message; return; }
-
-    const { error: errorSub } = await supabaseClient.from('subscriptions').insert({ user_id: data.user.id, plan: 'BASICO', estado: 'ACTIVO', max_sesiones: 1 });
-    console.log('errorSub:', errorSub);
-    if(errorSub){ msg.innerText = 'Error suscripción: ' + errorSub.message; return; }
-
-    msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
-  }catch(e){
-    console.log('Error total:', e);
-    msg.innerText='Error: ' + e.message;
+  async function crearCuenta(){
+    const nombre = document.getElementById('nombre-reg').value.trim();
+    const correo = document.getElementById('correo-reg').value.trim();
+    const clave = document.getElementById('clave-reg').value;
+    const clave2 = document.getElementById('clave2-reg').value;
+    const msg = document.getElementById('msg-reg');
+    if(!nombre || !correo || !clave || !clave2){ msg.innerText='Llena todos los campos'; return; }
+    if(clave !== clave2){ msg.innerText='Las contraseñas no coinciden'; return; }
+    if(clave.length < 6){ msg.innerText='La contraseña debe tener mínimo 6 caracteres'; return; }
+    msg.innerText='Creando cuenta...';
+    try{
+      const { data, error } = await sb.auth.signUp({ email: correo, password: clave });
+      if(error){ msg.innerText = 'Error registro: ' + error.message; return; }
+      if(!data.user){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; return; }
+      const { error: errorPerfil } = await sb.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
+      if(errorPerfil){ msg.innerText = 'Error perfil: ' + errorPerfil.message; return; }
+      const { error: errorSub } = await sb.from('subscriptions').insert({ user_id: data.user.id, plan: 'BASICO', estado: 'ACTIVO', max_sesiones: 1 });
+      if(errorSub){ msg.innerText = 'Error suscripción: ' + errorSub.message; return; }
+      msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
+    }catch(e){ msg.innerText='Error: ' + e.message; }
   }
-}
- 
+</script>
 </script>
 </body>
 </html>
