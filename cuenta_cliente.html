@@ -4,90 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JudgePro - Mi Cuenta</title>
-<link rel="stylesheet" href="core/web.css"> 
 <link rel="stylesheet" href="core/theme.css">
+<link rel="stylesheet" href="core/web.css">
 </head>
-<body class="web">
+<body>
 
-<header class="web-header">
-  <a href="index.html"><img src="assets/logo.png" alt="JudgePro" class="web-logo"></a>
-  <nav class="web-nav">
+<header>
+  <div class="logo">JUDGE<span>PRO</span></div>
+  <nav>
+    <a href="index.html">INICIO</a>
     <a href="index.html#deportes">DEPORTES</a>
     <a href="index.html#planes">PLANES</a>
-    <a href="index.html#quienes">QUIÉNES SOMOS</a>
     <a href="index.html#contacto">CONTACTO</a>
     <a href="cuenta_cliente.html" class="btn-cuenta">MI CUENTA</a>
-    <a href="#" class="btn-admin">ADMIN</a>
   </nav>
 </header>
 
-<main class="web-main">
-  <div class="cuenta-wrap">
-    <div class="cuenta-head">
-      <h1>Mi Cuenta</h1>
-      <p>Ingresa para gestionar tus campeonatos, inscripciones y resultados.</p>
-    </div>
+<main>
+  <section class="cuenta">
+    <div class="card">
+      <h2 id="titulo">MI CUENTA</h2>
+      <p>Entra o crea tu cuenta de organizador</p>
 
-    <div class="cuenta-tabs">
-      <button class="tab active" onclick="showTab('login',this)">INICIAR SESIÓN</button>
-      <button class="tab" onclick="showTab('registro',this)">CREAR CUENTA</button>
-    </div>
+      <input id="nombre" class="input-cuenta oculto" placeholder="Nombre completo (solo para registro)">
+      <input id="correo" class="input-cuenta" type="email" placeholder="Correo">
+      <input id="clave" class="input-cuenta" type="password" placeholder="Contraseña">
 
-    <!-- LOGIN -->
-    <div id="tab-login" class="card cuenta-card">
-      <label>CORREO ELECTRÓNICO</label>
-      <input type="email" id="login-correo" placeholder="tu@correo.com">
-      <label>CONTRASEÑA</label>
-      <input type="password" id="login-pass" placeholder="Tu contraseña">
-      <button class="btn-primary-full" onclick="login()">INGRESAR</button>
-      <p class="cuenta-link"><a href="#" onclick="alert('Próximamente: recuperar contraseña')">¿Olvidaste tu contraseña?</a></p>
-      <p id="login-msg" class="msg-ok"></p>
-    </div>
+      <button class="btn-cuenta btn-entrar" onclick="entrar()">ENTRAR</button>
 
-    <!-- REGISTRO -->
-    <div id="tab-registro" class="card cuenta-card" style="display:none">
-      <label>NOMBRE COMPLETO</label>
-      <input type="text" id="reg-nombre" placeholder="Ej: Fernando Arriaga">
-      <label>CORREO ELECTRÓNICO</label>
-      <input type="email" id="reg-correo" placeholder="tu@correo.com">
-      <label>¿QUÉ ERES EN JUDGEPRO?</label>
-      <select id="reg-rol">
-        <option value="">Selecciona...</option>
-        <option>ORGANIZADOR</option>
-        <option>ATLETA</option>
-        <option>JUEZ</option>
-      </select>
-      <label>CONTRASEÑA</label>
-      <input type="password" id="reg-pass" placeholder="Crea una contraseña">
-      <button class="btn-primary-full" onclick="registro()">CREAR MI CUENTA</button>
-      <p id="reg-msg" class="msg-ok"></p>
+      <p class="link-cuenta" onclick="cambiar()">¿No tienes cuenta? Crear cuenta</p>
+      <p id="msg"></p>
     </div>
-  </div>
+  </section>
 </main>
 
-<footer class="web-footer">Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
+<footer>
+  Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>
+  © 2026 JudgePro - Todos los derechos reservados
+</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="core/config.js"></script>
+<script src="core/layout.js"></script>
 <script>
-function showTab(id,btn){
-  document.getElementById('tab-login').style.display = id==='login' ? 'block' : 'none';
-  document.getElementById('tab-registro').style.display = id==='registro' ? 'block' : 'none';
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-}
-function login(){
-  const c=document.getElementById('login-correo').value;
-  const p=document.getElementById('login-pass').value;
-  if(!c || !p){ alert('Llena correo y contraseña'); return; }
-  document.getElementById('login-msg').innerText='✅ Bienvenido a JudgePro. Próximamente: tu panel.';
-}
-function registro(){
-  const n=document.getElementById('reg-nombre').value;
-  const c=document.getElementById('reg-correo').value;
-  const r=document.getElementById('reg-rol').value;
-  const p=document.getElementById('reg-pass').value;
-  if(!n || !c || !r || !p){ alert('Llena todos los campos'); return; }
-  document.getElementById('reg-msg').innerText='✅ Cuenta creada como '+r+'. Ya puedes iniciar sesión.';
-}
+  // SOLO SUPABASE - SIN localStorage, SIN /api
+  // SUPABASE_URL y SUPABASE_KEY vienen de core/config.js, Fer. No van aquí.
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let modoRegistro = false;
+
+  function cambiar(){
+    modoRegistro = !modoRegistro;
+    document.getElementById('titulo').innerText = modoRegistro ? 'CREAR CUENTA' : 'MI CUENTA';
+    document.getElementById('nombre').classList.toggle('oculto', !modoRegistro);
+    document.querySelector('.link-cuenta').innerText = modoRegistro ? '¿Ya tienes cuenta? Entrar' : '¿No tienes cuenta? Crear cuenta';
+  }
+
+  async function entrar(){
+    const correo = document.getElementById('correo').value.trim();
+    const clave = document.getElementById('clave').value;
+    const nombre = document.getElementById('nombre').value.trim();
+    const msg = document.getElementById('msg');
+    if(!correo || !clave){ msg.innerText='Llena correo y contraseña'; return; }
+    msg.innerText='Cargando...';
+
+    if(modoRegistro){
+      const { data, error } = await supabaseClient.auth.signUp({ email: correo, password: clave });
+      if(error){ msg.innerText = error.message; return; }
+      if(data.user){
+        await supabaseClient.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
+        await supabaseClient.from('subscriptions').insert({ user_id: data.user.id, plan: 'BASICO', estado: 'ACTIVO', max_sesiones: 1 });
+      }
+      msg.innerText='Cuenta creada. Revisa tu correo y luego entra.';
+      return;
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email: correo, password: clave });
+      if(error){ msg.innerText = error.message; return; }
+      msg.innerText='Bienvenido. Entrando...';
+      setTimeout(()=>{ window.location.href = "panel.html"; }, 800);
+    }
+  }
 </script>
 </body>
 </html>
