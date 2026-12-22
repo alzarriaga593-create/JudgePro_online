@@ -11,19 +11,43 @@
 <div id="header"></div>
 
 <main>
-  <section class="cuenta">
-    <div class="card">
-      <h2 id="titulo">MI CUENTA</h2>
+  <section class="cuenta-wrap">
+    <div class="cuenta-head">
+      <h1>MI CUENTA</h1>
       <p>Entra o crea tu cuenta de organizador</p>
+    </div>
 
-      <input id="nombre" class="input-cuenta oculto" placeholder="Nombre completo (solo para registro)">
-      <input id="correo" class="input-cuenta" type="email" placeholder="Correo">
-      <input id="clave" class="input-cuenta" type="password" placeholder="Contraseña">
+    <div class="cuenta-tabs">
+      <button class="tab active" id="tab-login" onclick="mostrarPanel('login')">INICIAR SESIÓN</button>
+      <button class="tab" id="tab-registro" onclick="mostrarPanel('registro')">CREAR CUENTA</button>
+    </div>
 
-      <button class="btn-cuenta btn-entrar" onclick="entrar()">ENTRAR</button>
+    <div class="cuenta-slider" id="slider">
+      <!-- PANEL 1 - LOGIN -->
+      <div class="cuenta-panel">
+        <div class="card cuenta-card">
+          <label>CORREO</label>
+          <input id="correo-login" type="email" placeholder="Correo">
+          <label>CONTRASEÑA</label>
+          <input id="clave-login" type="password" placeholder="Contraseña">
+          <button class="btn-primary-full" onclick="entrarLogin()">ENTRAR</button>
+          <p id="msg-login" class="msg"></p>
+        </div>
+      </div>
 
-      <p class="link-cuenta" onclick="cambiar()">¿No tienes cuenta? Crear cuenta</p>
-      <p id="msg"></p>
+      <!-- PANEL 2 - REGISTRO -->
+      <div class="cuenta-panel">
+        <div class="card cuenta-card">
+          <label>NOMBRE COMPLETO</label>
+          <input id="nombre-reg" placeholder="Nombre completo">
+          <label>CORREO</label>
+          <input id="correo-reg" type="email" placeholder="Correo">
+          <label>CONTRASEÑA</label>
+          <input id="clave-reg" type="password" placeholder="Contraseña">
+          <button class="btn-primary-full" onclick="crearCuenta()">CREAR CUENTA</button>
+          <p id="msg-reg" class="msg"></p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -35,41 +59,40 @@
 <script src="core/layout.js"></script>
 <script>
   // SOLO SUPABASE - SIN localStorage, SIN /api
-  // SUPABASE_URL y SUPABASE_KEY vienen de core/config.js
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  let modoRegistro = false;
-
-  function cambiar(){
-    modoRegistro = !modoRegistro;
-    document.getElementById('titulo').innerText = modoRegistro ? 'CREAR CUENTA' : 'MI CUENTA';
-    document.getElementById('nombre').classList.toggle('oculto', !modoRegistro);
-    document.querySelector('.link-cuenta').innerText = modoRegistro ? '¿Ya tienes cuenta? Entrar' : '¿No tienes cuenta? Crear cuenta';
+  function mostrarPanel(cual){
+    document.getElementById('tab-login').classList.toggle('active', cual === 'login');
+    document.getElementById('tab-registro').classList.toggle('active', cual === 'registro');
+    document.getElementById('slider').classList.toggle('mostrar-registro', cual === 'registro');
   }
 
-  async function entrar(){
-    const correo = document.getElementById('correo').value.trim();
-    const clave = document.getElementById('clave').value;
-    const nombre = document.getElementById('nombre').value.trim();
-    const msg = document.getElementById('msg');
+  async function entrarLogin(){
+    const correo = document.getElementById('correo-login').value.trim();
+    const clave = document.getElementById('clave-login').value;
+    const msg = document.getElementById('msg-login');
     if(!correo || !clave){ msg.innerText='Llena correo y contraseña'; return; }
     msg.innerText='Cargando...';
+    const { error } = await supabaseClient.auth.signInWithPassword({ email: correo, password: clave });
+    if(error){ msg.innerText = error.message; return; }
+    msg.innerText='Bienvenido. Entrando...';
+    setTimeout(()=>{ window.location.href = "panel.html"; }, 800);
+  }
 
-    if(modoRegistro){
-      const { data, error } = await supabaseClient.auth.signUp({ email: correo, password: clave });
-      if(error){ msg.innerText = error.message; return; }
-      if(data.user){
-        await supabaseClient.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
-        await supabaseClient.from('subscriptions').insert({ user_id: data.user.id, plan: 'BASICO', estado: 'ACTIVO', max_sesiones: 1 });
-      }
-      msg.innerText='Cuenta creada. Revisa tu correo y luego entra.';
-      return;
-    } else {
-      const { error } = await supabaseClient.auth.signInWithPassword({ email: correo, password: clave });
-      if(error){ msg.innerText = error.message; return; }
-      msg.innerText='Bienvenido. Entrando...';
-      setTimeout(()=>{ window.location.href = "panel.html"; }, 800);
+  async function crearCuenta(){
+    const nombre = document.getElementById('nombre-reg').value.trim();
+    const correo = document.getElementById('correo-reg').value.trim();
+    const clave = document.getElementById('clave-reg').value;
+    const msg = document.getElementById('msg-reg');
+    if(!nombre || !correo || !clave){ msg.innerText='Llena todos los campos'; return; }
+    msg.innerText='Creando cuenta...';
+    const { data, error } = await supabaseClient.auth.signUp({ email: correo, password: clave });
+    if(error){ msg.innerText = error.message; return; }
+    if(data.user){
+      await supabaseClient.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
+      await supabaseClient.from('subscriptions').insert({ user_id: data.user.id, plan: 'BASICO', estado: 'ACTIVO', max_sesiones: 1 });
     }
+    msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
   }
 </script>
 </body>
