@@ -1,4 +1,4 @@
-// ========== 1. VARIABLES - JUDGEPRO ==========
+/* ========== 1. VARIABLES - JUDGEPRO ========== */
 :root{
   --judge: #0B1A2E;
   --pro: #00ABE8;
@@ -8,8 +8,6 @@
   --gris: #6B7A8F;
   --gris-claro: #E5E7EB;
   --gris-texto: #374151;
-
-  /* Botones - colores vivos - Manual JudgePro */
   --crear: #00ABE8;
   --editar: #FF8A00;
   --eliminar: #FF3B30;
@@ -18,32 +16,32 @@
   --exportar: #22C55E;
   --imprimir: #2F3A4A;
   --copiar: #7DD3FC;
-
   --radio: 12px;
   --sombra: 0 4px 16px rgba(11,26,46,0.06);
   --sombra-grande: 0 10px 30px rgba(11,26,46,.08);
 }
 
-// ========== 2. BASE ==========
+/* ========== 2. BASE ========== */
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
 body{background:var(--fondo);color:var(--texto);font-family:'Manrope','Inter',sans-serif;margin:0}
 h2{font-family:'Manrope',sans-serif;font-size:30px;margin-bottom:14px;color:var(--judge)}
 p{line-height:1.6;color:var(--gris-texto);font-size:16px}
 section{max-width:1100px;margin:0 auto;padding:50px 5%}
+main{min-height:70vh}
 
-// ========== 3. HEADER - WEB ==========
+/* ========== 3. HEADER - WEB ========== */
 header{position:sticky;top:0;background:var(--blanco);display:flex;justify-content:space-between;align-items:center;padding:14px 5%;z-index:100;border-bottom:1px solid var(--gris-claro)}
 .logo-img{height:40px;width:auto;display:block}
 nav{display:flex;gap:22px;align-items:center}
 nav a{color:var(--judge);text-decoration:none;font-size:13px;font-weight:700}
 nav a:hover{color:var(--pro)}
 
-// ========== 4. FOOTER - WEB Y APP ==========
+/* ========== 4. FOOTER ========== */
 footer{background:var(--judge);color:#fff;text-align:center;padding:28px 5%;font-size:14px;line-height:1.6}
 footer b{color:var(--pro)}
 footer p{color:#fff;font-size:14px}
 
-// ========== 5. BOTONES GENERALES ==========
+/* ========== 5. BOTONES ========== */
 .btn{border:none;border-radius:var(--radio);padding:10px 18px;color:#fff;font-weight:700;cursor:pointer}
 .btn-crear{background:var(--crear)}
 .btn-editar{background:var(--editar)}
@@ -52,13 +50,13 @@ footer p{color:#fff;font-size:14px}
 .btn-importar{background:var(--importar)}
 .btn-exportar{background:var(--exportar)}
 .btn-imprimir{background:var(--imprimir)}
-.btn-cuenta{background:var(--pro);color:#fff;padding:10px 16px;border-radius:999px}
-.btn-admin{border:1px solid var(--judge);padding:9px 14px;border-radius:999px;color:var(--judge)}
+.btn-cuenta{background:var(--pro);color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none}
+.btn-admin{border:1px solid var(--judge);padding:9px 14px;border-radius:999px;color:var(--judge);text-decoration:none}
 
-// ========== 6. CARD GENERAL ==========
+/* ========== 6. CARD ========== */
 .card{background:var(--blanco);border-radius:20px;padding:36px;box-shadow:var(--sombra-grande)}
 
-// ========== 7. INDEX - CARRUSEL ==========
+/* ========== 7. INDEX - CARRUSEL ========== */
 .carousel{position:relative;width:100%;height:520px;overflow:hidden;background:var(--judge)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}
 .slide.active{opacity:1}
@@ -71,7 +69,7 @@ footer p{color:#fff;font-size:14px}
 .dot{width:10px;height:10px;border-radius:50%;background:#ffffff80;cursor:pointer}
 .dot.active{background:var(--pro)}
 
-// ========== 8. INDEX - DEPORTES Y CONTACTO ==========
+/* ========== 8. INDEX - DEPORTES Y CONTACTO ========== */
 .deportes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
 .deporte{background:var(--judge);color:#fff;padding:24px;border-radius:14px;text-align:center}
 .deporte b{font-size:17px}
@@ -80,7 +78,7 @@ footer p{color:#fff;font-size:14px}
 .contacto a{background:var(--judge);color:#fff;text-decoration:none;padding:14px 20px;border-radius:999px;font-weight:700}
 .contacto a.green{background:#25D366}
 
-// ========== 9. CUENTA CLIENTE - PANEL DESLIZANTE ==========
+/* ========== 9. CUENTA CLIENTE - PANEL DESLIZANTE ========== */
 .cuenta-wrap{max-width:520px;margin:0 auto}
 .cuenta-head{text-align:center;margin-bottom:24px}
 .cuenta-head h1{font-family:'Manrope',sans-serif;font-size:30px;color:var(--judge);margin-bottom:8px}
@@ -91,14 +89,14 @@ footer p{color:#fff;font-size:14px}
 .cuenta-slider{display:flex;overflow:hidden;border-radius:20px}
 .cuenta-panel{min-width:100%;transition:transform .45s ease}
 .cuenta-slider.mostrar-registro .cuenta-panel{transform:translateX(-100%)}
-.cuenta-card label{display:block;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--judge);margin:14px 0 6px}
+.cuenta-card label{display:block;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--judge);margin:14px 0 6px;text-align:left}
 .cuenta-card label:first-child{margin-top:0}
 .cuenta-card input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--gris-claro);background:var(--fondo);font-size:15px;font-family:inherit;outline:none}
 .cuenta-card input:focus{border-color:var(--pro);background:#fff}
 .btn-primary-full{width:100%;margin-top:20px;background:var(--pro);color:#fff;border:none;padding:14px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer}
 .msg{text-align:center;margin-top:12px;font-weight:700;color:var(--pro);font-size:14px}
 
-// ========== 10. RESPONSIVE ==========
+/* ========== 10. RESPONSIVE ========== */
 @media(max-width:768px){
   .deportes{grid-template-columns:1fr 1fr}
   .slide-text h1{font-size:32px}
