@@ -1,1 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JudgePro - Iniciar Sesión</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/theme.css">
+</head>
+<body>
+<header>
+  <img src="assets/logo.png" alt="JudgePro" style="height:40px;">
+  <nav>
+    <a href="web_judgepro.html#deportes">DEPORTES</a>
+    <a href="web_judgepro.html#planes">PLANES</a>
+    <a href="web_judgepro.html#quienes">QUIÉNES SOMOS</a>
+    <a href="web_judgepro.html#contacto">CONTACTO</a>
+    <a href="login.html" class="btn-cuenta">MI CUENTA</a>
+    <a href="admin.html" class="btn-admin">ADMIN</a>
+  </nav>
+</header>
 
+<section style="padding-top:40px">
+  <div class="card" style="max-width:420px; margin:0 auto; text-align:center">
+    <h2>Iniciar Sesión</h2>
+    <p>Ingresa a tu cuenta JudgePro</p>
+    <br>
+    <form id="loginForm" style="text-align:left">
+      <label>Usuario</label><br>
+      <input type="text" id="usuario" required style="width:100%; padding:12px; margin:8px 0 16px 0;">
+      <label>Contraseña</label><br>
+      <input type="password" id="password" required style="width:100%; padding:12px; margin:8px 0 16px 0;">
+      <button type="submit" style="width:100%; padding:12px; cursor:pointer;">Entrar</button>
+      <p id="msg" style="text-align:center; margin-top:12px;"></p>
+    </form>
+    <p style="font-size:14px;">¿No tienes cuenta? Escríbenos por WhatsApp.</p>
+  </div>
+</section>
+
+<footer>Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
+
+<script>
+// AQUÍ VA TU SUPABASE - NO PONGO CLAVES INVENTADAS
+// const SUPABASE_URL = "TU_URL_AQUI"
+// const SUPABASE_KEY = "TU_KEY_AQUI"
+
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('msg').textContent = "Falta conectar Supabase para validar usuario y contraseña.";
+});
+</script>
+</body>
+</html>
