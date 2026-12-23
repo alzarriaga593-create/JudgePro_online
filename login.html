@@ -4,50 +4,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JudgePro - Iniciar Sesión</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="core/theme.css">
+<style>
+.btn-ojo{ background:none; border:none; cursor:pointer; padding:6px; display:flex; align-items:center; }
+.btn-ojo svg{ width:20px; height:20px; stroke:#666; }
+.input-con-ojo{ display:flex; align-items:center; gap:6px; }
+.input-con-ojo input{ flex:1; }
+</style>
 </head>
 <body>
-<header>
-  <img src="assets/logo.png" alt="JudgePro" style="height:40px;">
-  <nav>
-    <a href="web_judgepro.html#deportes">DEPORTES</a>
-    <a href="web_judgepro.html#planes">PLANES</a>
-    <a href="web_judgepro.html#quienes">QUIÉNES SOMOS</a>
-    <a href="web_judgepro.html#contacto">CONTACTO</a>
-    <a href="login.html" class="btn-cuenta">MI CUENTA</a>
-    <a href="admin.html" class="btn-admin">ADMIN</a>
-  </nav>
-</header>
 
-<section style="padding-top:40px">
-  <div class="card" style="max-width:420px; margin:0 auto; text-align:center">
-    <h2>Iniciar Sesión</h2>
-    <p>Ingresa a tu cuenta JudgePro</p>
-    <br>
-    <form id="loginForm" style="text-align:left">
-      <label>Usuario</label><br>
-      <input type="text" id="usuario" required style="width:100%; padding:12px; margin:8px 0 16px 0;">
-      <label>Contraseña</label><br>
-      <input type="password" id="password" required style="width:100%; padding:12px; margin:8px 0 16px 0;">
-      <button type="submit" style="width:100%; padding:12px; cursor:pointer;">Entrar</button>
-      <p id="msg" style="text-align:center; margin-top:12px;"></p>
-    </form>
-    <p style="font-size:14px;">¿No tienes cuenta? Escríbenos por WhatsApp.</p>
-  </div>
-</section>
+<div id="header"></div>
 
-<footer>Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
+<main>
+  <section class="cuenta-wrap">
+    <div class="cuenta-head">
+      <h1>MI CUENTA</h1>
+      <p>Entra o crea tu cuenta de organizador</p>
+    </div>
 
+    <div class="cuenta-tabs">
+      <button class="tab active" id="tab-login" onclick="mostrarPanel('login')">INICIAR SESIÓN</button>
+      <button class="tab" id="tab-registro" onclick="mostrarPanel('registro')">CREAR CUENTA</button>
+    </div>
+
+    <div class="cuenta-slider" id="slider">
+
+      <!-- PANEL 1 - INICIAR SESION -->
+      <div class="cuenta-panel">
+        <div class="card cuenta-card">
+          <label>CORREO</label>
+          <input id="correo-login" type="email" placeholder="Correo">
+          <label>CONTRASEÑA</label>
+          <div class="input-con-ojo">
+            <input id="clave-login" type="password" placeholder="Contraseña">
+            <button type="button" class="btn-ojo" onclick="verClave('clave-login', this)" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <button class="btn-primary-full" onclick="entrarLogin()">ENTRAR</button>
+          <p id="msg-login" class="msg"></p>
+        </div>
+      </div>
+
+      <!-- PANEL 2 - CREAR CUENTA -->
+      <div class="cuenta-panel">
+        <div class="card cuenta-card">
+          <label>NOMBRE COMPLETO</label>
+          <input id="nombre-reg" placeholder="Nombre completo">
+          <label>CORREO</label>
+          <input id="correo-reg" type="email" placeholder="Correo">
+          <label>CONTRASEÑA</label>
+          <div class="input-con-ojo">
+            <input id="clave-reg" type="password" placeholder="Crea tu contraseña">
+            <button type="button" class="btn-ojo" onclick="verClave('clave-reg', this)" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <label>CONFIRMAR CONTRASEÑA</label>
+          <div class="input-con-ojo">
+            <input id="clave2-reg" type="password" placeholder="Repite tu contraseña">
+            <button type="button" class="btn-ojo" onclick="verClave('clave2-reg', this)" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <button class="btn-primary-full" onclick="crearCuenta()">CREAR CUENTA</button>
+          <p id="msg-reg" class="msg"></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="core/config.js"></script>
+<script src="core/layout.js"></script>
 <script>
-// AQUÍ VA TU SUPABASE - NO PONGO CLAVES INVENTADAS
-// const SUPABASE_URL = "TU_URL_AQUI"
-// const SUPABASE_KEY = "TU_KEY_AQUI"
+const sb = window.sb || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-document.getElementById('loginForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  document.getElementById('msg').textContent = "Falta conectar Supabase para validar usuario y contraseña.";
-});
+const OJO_ABIERTO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OJO_CERRADO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M10.58 10.58A2 2 0 0 0 12 14a2 2 0 0 0 1.42-3.42"/><path d="M1 12s4-8 11-8c2.1 0 3.9.6 5.4 1.5"/><path d="M23 12s-4 8-11 8c-2.1 0-3.9-.6-5.4-1.5"/></svg>';
+
+  function mostrarPanel(cual){
+    document.getElementById('tab-login').classList.toggle('active', cual === 'login');
+    document.getElementById('tab-registro').classList.toggle('active', cual === 'registro');
+    document.getElementById('slider').classList.toggle('mostrar-registro', cual === 'registro');
+  }
+
+  function verClave(id, btn){
+    const input = document.getElementById(id);
+    const ver = input.type === 'password';
+    input.type = ver ? 'text' : 'password';
+    btn.innerHTML = ver ? OJO_CERRADO : OJO_ABIERTO;
+  }
+
+  async function entrarLogin(){
+    const correo = document.getElementById('correo-login').value.trim();
+    const clave = document.getElementById('clave-login').value;
+    const msg = document.getElementById('msg-login');
+    if(!correo || !clave){ msg.innerText='Llena correo y contraseña'; return; }
+    msg.innerText='Cargando...';
+    const { error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
+    if(error){ msg.innerText = error.message; return; }
+    msg.innerText='Bienvenido. Entrando...';
+    setTimeout(()=>{ window.location.href = "cuenta_cliente.html"; }, 800);
+  }
+
+  async function crearCuenta(){
+    const nombre = document.getElementById('nombre-reg').value.trim();
+    const correo = document.getElementById('correo-reg').value.trim();
+    const clave = document.getElementById('clave-reg').value;
+    const clave2 = document.getElementById('clave2-reg').value;
+    const msg = document.getElementById('msg-reg');
+    if(!nombre || !correo || !clave || !clave2){ msg.innerText='Llena todos los campos'; return; }
+    if(clave !== clave2){ msg.innerText='Las contraseñas no coinciden'; return; }
+    if(clave.length < 6){ msg.innerText='La contraseña debe tener mínimo 6 caracteres'; return; }
+    msg.innerText='Creando cuenta...';
+    try{
+      const { data, error } = await sb.auth.signUp({ email: correo, password: clave });
+      if(error){ msg.innerText = 'Error registro: ' + error.message; return; }
+      if(!data.user){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; return; }
+      const { error: errorPerfil } = await sb.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
+      if(errorPerfil){ msg.innerText = 'Error perfil: ' + errorPerfil.message; return; }
+      msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
+    }catch(e){ msg.innerText='Error: ' + e.message; }
+  }
 </script>
 </body>
 </html>
