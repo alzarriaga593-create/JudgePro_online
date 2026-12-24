@@ -124,6 +124,12 @@ function elegirOpcion(boton){
     contenedor.classList.add('con-activa');
   }
 }
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.opcion')){
+    document.querySelectorAll('.opcion').forEach(o => o.classList.remove('activa'));
+    document.getElementById('opciones-cuenta').classList.remove('con-activa');
+  }
+});
 </script>
 </body>
 </html>
