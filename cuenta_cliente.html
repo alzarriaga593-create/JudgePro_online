@@ -130,6 +130,30 @@ document.addEventListener('click', function(e){
     document.getElementById('opciones-cuenta').classList.remove('con-activa');
   }
 });
+async function cargarDatosHeader(){
+  const sbDatos = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const { data: { user } } = await sbDatos.auth.getUser();
+  if(!user) return;
+
+  let nombre = user.user_metadata?.nombre_completo || '';
+  let correo = user.email || '';
+
+  const { data: perfil } = await sbDatos
+    .from('profiles')
+    .select('nombre_completo, correo')
+    .eq('id', user.id)
+    .single();
+
+  if(perfil){
+    nombre = perfil.nombre_completo || nombre;
+    correo = perfil.correo || correo;
+  }
+
+  document.getElementById('header-bienvenido').innerText = 'Bienvenido, ' + nombre;
+  document.getElementById('menu-nombre').innerText = nombre;
+  document.getElementById('menu-correo').innerText = correo;
+}
+cargarDatosHeader();
 </script>
 </body>
 </html>
