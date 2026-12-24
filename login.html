@@ -62,7 +62,7 @@
             <input id="clave2-reg" type="password" placeholder="Repite tu contraseña">
             <button type="button" class="btn-ojo" onclick="verClave('clave2-reg', this)" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
-          <button class="btn-primary-full" onclick="crearCuenta()">CREAR CUENTA</button>
+          <button class="btn-primary-full" id="btn-crear" onclick="crearCuenta()">CREAR CUENTA</button>
           <p id="msg-reg" class="msg"></p>
         </div>
       </div>
@@ -70,7 +70,14 @@
     </div>
   </section>
 </main>
-
+<div id="modal-exito" class="modal-exito oculto">
+  <div class="modal-exito-caja">
+    <h2>¡Felicitaciones!</h2>
+    <p>Tu cuenta ha sido creada con éxito.</p>
+    <p>Revisa tu email para confirmar tu correo.</p>
+    <button class="btn-primary-full" onclick="cerrarModalExito()">ENTENDIDO</button>
+  </div>
+</div>
 <div id="footer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
