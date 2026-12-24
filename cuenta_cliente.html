@@ -138,11 +138,12 @@ async function cargarDatosHeader(){
   let nombre = user.user_metadata?.nombre_completo || '';
   let correo = user.email || '';
 
-  const { data: perfil } = await sbDatos
+    const { data: perfil, error } = await sbDatos
     .from('profiles')
-    .select('nombre_completo, correo')
+    .select('*')
     .eq('id', user.id)
     .single();
+    console.log('PERFIL:', perfil, 'ERROR:', error);
 
   if(perfil){
     nombre = perfil.nombre_completo || nombre;
