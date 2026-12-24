@@ -131,7 +131,67 @@ footer p{color:#fff;font-size:14px}
   .panel-wrap{grid-template-columns:1fr 1fr}
   .panel-head{grid-column:1 / -1}
 }
-/* ========== 11. RESPONSIVE ========== */
+/* =======11. HEADER CUENTA CLIENTE=============== */
+.header-cuenta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 24px;
+}
+.usuario-zona{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-weight:600;
+}
+.usuario-menu-wrap{
+  position:relative;
+}
+.btn-usuario{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+}
+.menu-usuario{
+  display:none;
+  position:absolute;
+  right:0;
+  top:54px;
+  width:240px;
+  padding:16px;
+  border-radius:14px;
+  background:#fff;
+  color:#111;
+  box-shadow:0 12px 32px rgba(0,0,0,.25);
+  z-index:100;
+}
+.menu-usuario.abierto{
+  display:block;
+}
+.menu-usuario p{
+  margin:0 0 6px;
+  word-break:break-word;
+}
+.menu-usuario a{
+  display:block;
+  padding:9px 0;
+  color:#111;
+  text-decoration:none;
+}
+.menu-usuario hr{
+  border:none;
+  border-top:1px solid #ddd;
+  margin:8px 0;
+}
+@media (max-width:600px){
+  .header-cuenta{padding:12px 16px}
+  #header-bienvenido{font-size:14px}
+}
+
+/* ========== 12. RESPONSIVE ========== */
 @media(max-width:768px){
   .deportes{grid-template-columns:1fr 1fr}
   .slide-text h1{font-size:32px}
@@ -139,7 +199,7 @@ footer p{color:#fff;font-size:14px}
   nav{gap:12px}
   nav a{font-size:11px}
 }
-/*================== 12. Planes: alinear botones ELEGIR PLAN abajo=================================== */
+/*================== 13. Planes: alinear botones ELEGIR PLAN abajo=================================== */
 #planes .card>div:nth-of-type(2)>div{display:flex;flex-direction:column;align-items:center;height:100%;box-sizing:border-box}
 #planes .plan-link{margin-top:auto!important;white-space:nowrap}
 #planes .card>div:nth-of-type(2) p{margin-bottom:14px}
