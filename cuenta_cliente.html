@@ -11,33 +11,41 @@
 <div id="header"></div>
 
 <main>
- <section class="panel-wrap">
-  <div class="panel-head">
-    <h1>MI CUENTA</h1>
-    <p id="saludo">Cargando...</p>
-  </div>
+<section class="opciones-cuenta" id="opciones-cuenta">
 
-  <div class="card panel-card">
-    <h2>🎟️ Mis Planes</h2>
-    <p><b>Tipo adquirido:</b> <span id="plan">Cargando...</span></p>
-    <p><b>Estado:</b> <span id="estado-plan">...</span></p>
-    <p><b>Sesiones máximas:</b> <span id="max-sesiones">...</span></p>
-    <button class="btn-primary-full" onclick="window.location.href='planes.html'">ADQUIRIR NUEVO</button>
-    <button class="btn-primary-full" onclick="window.location.href='planes.html'" style="margin-top:10px;">RENOVAR</button>
-  </div>
+  <article class="opcion" data-opcion="planes">
+    <button type="button" class="opcion-cabecera" onclick="elegirOpcion(this)">
+      <span class="opcion-icono">💳</span>
+      <span class="opcion-titulo">Mis planes</span>
+    </button>
+    <div class="opcion-menu">
+      <a href="index.html#planes">Tipos de planes</a>
+      <a href="#">Adquirir nuevo plan</a>
+      <a href="#">Renovar plan actual</a>
+    </div>
+  </article>
 
-  <div class="card panel-card">
-    <h2>🏆 Organizar Competencia Nueva</h2>
-    <p>Crea una competencia nueva para tu deporte.</p>
-    <button class="btn-primary-full" onclick="window.location.href='crear_competencia.html'">CREAR NUEVA</button>
-  </div>
+  <article class="opcion" data-opcion="organizar">
+    <button type="button" class="opcion-cabecera" onclick="elegirOpcion(this)">
+      <span class="opcion-icono">🏆</span>
+      <span class="opcion-titulo">Organizar competencia nueva</span>
+    </button>
+    <div class="opcion-menu">
+      <a href="#">Crear nueva competencia</a>
+    </div>
+  </article>
 
-  <div class="card panel-card">
-    <h2>📋 Mis Competencias</h2>
-    <p id="competencias">Sin competencias guardadas todavía.</p>
-    <p><b>Resultados:</b></p>
-    <p id="resultados">Sin resultados todavía.</p>
-  </div>
+  <article class="opcion" data-opcion="competencias">
+    <button type="button" class="opcion-cabecera" onclick="elegirOpcion(this)">
+      <span class="opcion-icono">🏟️</span>
+      <span class="opcion-titulo">Mis competencias</span>
+    </button>
+    <div class="opcion-menu">
+      <a href="#">Ver mis competencias</a>
+      <a href="#">Competencias en curso</a>
+    </div>
+  </article>
+
 </section>
 </main>
 
