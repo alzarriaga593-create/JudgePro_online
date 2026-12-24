@@ -11,6 +11,7 @@
 <div id="header"></div>
 
 <main>
+<h1 class="titulo-cuenta">Mi cuenta</h1>
 <section class="opciones-cuenta" id="opciones-cuenta">
 
   <article class="opcion" data-opcion="planes">
@@ -107,6 +108,22 @@ async function cerrarSesion(){
 }
 
 cargarCuenta();
+</script>
+<script>
+function elegirOpcion(boton){
+  const opcion = boton.closest('.opcion');
+  const contenedor = document.getElementById('opciones-cuenta');
+  const yaEstabaActiva = opcion.classList.contains('activa');
+
+  document.querySelectorAll('.opcion').forEach(o => o.classList.remove('activa'));
+
+  if(yaEstabaActiva){
+    contenedor.classList.remove('con-activa');
+  } else {
+    opcion.classList.add('activa');
+    contenedor.classList.add('con-activa');
+  }
+}
 </script>
 </body>
 </html>
