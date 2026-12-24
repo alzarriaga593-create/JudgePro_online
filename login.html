@@ -120,7 +120,7 @@ const OJO_CERRADO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" str
     try{
       const { data, error } = await sb.auth.signUp({ email: correo, password: clave });
       if(error){ msg.innerText = 'Error registro: ' + error.message; return; }
-      if(!data.user){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; return; }
+      if(!data.user || !data.user.identities || data.user.identities.length === 0){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; return; }
       const { error: errorPerfil } = await sb.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
       if(errorPerfil){ msg.innerText = 'Error perfil: ' + errorPerfil.message; return; }
       msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
