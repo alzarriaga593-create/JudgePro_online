@@ -27,7 +27,9 @@
 
     <div class="card cuenta-card" style="margin-bottom:16px;">
       <h2>Mi Plan</h2>
-      <p id="plan">Por definir - Por participante / Por evento / Anual</p>
+      <p><b>Plan:</b> <span id="plan">Cargando...</span></p>
+      <p><b>Estado:</b> <span id="estado-plan">...</span></p>
+      <p><b>Sesiones máximas:</b> <span id="max-sesiones">...</span></p>
     </div>
 
     <div class="card cuenta-card" style="margin-bottom:16px;">
@@ -67,12 +69,41 @@ async function cargarCuenta(){
     window.location.href = "login.html";
     return;
   }
-  const { data: perfil } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
-  if(perfil){
+
+  const user = session.user;
+
+  const { data: perfil, error: errorPerfil } = await sb
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .single();
+
+  if(errorPerfil || !perfil){
+    document.getElementById('saludo').innerText = "Bienvenido";
+    document.getElementById('correo').innerText = user.email;
+    document.getElementById('nombre').innerText = "Sin perfil creado";
+    document.getElementById('rol').innerText = "-";
+  } else {
     document.getElementById('nombre').innerText = perfil.nombre_completo || '';
-    document.getElementById('correo').innerText = perfil.correo || session.user.email;
+    document.getElementById('correo').innerText = perfil.correo || user.email;
     document.getElementById('rol').innerText = perfil.rol || '';
     document.getElementById('saludo').innerText = "Bienvenido, " + (perfil.nombre_completo || '');
+  }
+
+  const { data: sub, error: errorSub } = await sb
+    .from('subscriptions')
+    .select('*')
+    .eq('user_id', user.id)
+    .single();
+
+  if(errorSub || !sub){
+    document.getElementById('plan').innerText = "Sin plan asignado";
+    document.getElementById('estado-plan').innerText = "-";
+    document.getElementById('max-sesiones').innerText = "-";
+  } else {
+    document.getElementById('plan').innerText = sub.plan || '';
+    document.getElementById('estado-plan').innerText = sub.estado || '';
+    document.getElementById('max-sesiones').innerText = sub.max_sesiones ?? '-';
   }
 }
 
