@@ -1,6 +1,29 @@
 // JudgePro - Header y Footer para toda la web
 const headerEl = document.getElementById('header');
-if(headerEl){
+const esCuentaCliente = window.location.pathname.includes('cuenta_cliente.html');
+
+if(headerEl && esCuentaCliente){
+  headerEl.innerHTML = `
+  <header class="header-cuenta">
+    <a href="index.html"><img src="assets/logo.png" alt="JudgePro" class="logo-img"></a>
+    <div class="usuario-zona">
+      <span id="header-bienvenido">Bienvenido</span>
+      <div class="usuario-menu-wrap">
+        <button type="button" class="btn-usuario" onclick="toggleMenuUsuario(event)">👤</button>
+        <div id="menu-usuario" class="menu-usuario">
+          <p><b id="menu-nombre">...</b></p>
+          <p id="menu-correo">...</p>
+          <hr>
+          <a href="editar_perfil.html">Editar perfil</a>
+          <a href="pagos.html">Pagos y recibos</a>
+          <a href="faq.html">Preguntas frecuentes</a>
+          <hr>
+          <a href="#" onclick="cerrarSesionHeader(event)">Cerrar sesión</a>
+        </div>
+      </div>
+    </div>
+  </header>`;
+} else if(headerEl){
   headerEl.innerHTML = `
   <header>
     <a href="index.html"><img src="assets/logo.png" alt="JudgePro" class="logo-img"></a>
@@ -13,6 +36,25 @@ if(headerEl){
       <a href="panel.html" class="btn-admin">ADMIN</a>
     </nav>
   </header>`;
+}
+
+function toggleMenuUsuario(e){
+  e.stopPropagation();
+  document.getElementById('menu-usuario').classList.toggle('abierto');
+}
+
+document.addEventListener('click', function(){
+  const menu = document.getElementById('menu-usuario');
+  if(menu) menu.classList.remove('abierto');
+});
+
+async function cerrarSesionHeader(e){
+  e.preventDefault();
+  if(window.supabase && typeof SUPABASE_URL !== 'undefined'){
+    const sbHeader = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    await sbHeader.auth.signOut();
+  }
+  window.location.href = 'login.html';
 }
 
 const footerEl = document.getElementById('footer');
