@@ -62,46 +62,8 @@ async function cargarCuenta(){
   const { data: { session } } = await sb.auth.getSession();
   if(!session){
     window.location.href = "login.html";
-    return;
-  }
-
-  const user = session.user;
-
-  const { data: perfil, error: errorPerfil } = await sb
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single();
-
-  if(errorPerfil || !perfil){
-    document.getElementById('saludo').innerText = "Bienvenido";
-    document.getElementById('correo').innerText = user.email;
-    document.getElementById('nombre').innerText = "Sin perfil creado";
-    document.getElementById('rol').innerText = "-";
-  } else {
-    document.getElementById('nombre').innerText = perfil.nombre_completo || '';
-    document.getElementById('correo').innerText = perfil.correo || user.email;
-    document.getElementById('rol').innerText = perfil.rol || '';
-    document.getElementById('saludo').innerText = "Bienvenido, " + (perfil.nombre_completo || '');
-  }
-
-  const { data: sub, error: errorSub } = await sb
-    .from('subscriptions')
-    .select('*')
-    .eq('user_id', user.id)
-    .single();
-
-  if(errorSub || !sub){
-    document.getElementById('plan').innerText = "Sin plan asignado";
-    document.getElementById('estado-plan').innerText = "-";
-    document.getElementById('max-sesiones').innerText = "-";
-  } else {
-    document.getElementById('plan').innerText = sub.plan || '';
-    document.getElementById('estado-plan').innerText = sub.estado || '';
-    document.getElementById('max-sesiones').innerText = sub.max_sesiones ?? '-';
   }
 }
-
 async function cerrarSesion(){
   await sb.auth.signOut();
   window.location.href = "login.html";
@@ -138,12 +100,11 @@ async function cargarDatosHeader(){
   let nombre = user.user_metadata?.nombre_completo || '';
   let correo = user.email || '';
 
-    const { data: perfil, error } = await sbDatos
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single();
-    console.log('PERFIL:', perfil, 'ERROR:', error);
+  const { data: perfil } = await sbDatos
+  .from('profiles')
+  .select('nombre_completo, correo, rol')
+  .eq('id', user.id)
+  .maybeSingle();
 
   if(perfil){
     nombre = perfil.nombre_completo || nombre;
