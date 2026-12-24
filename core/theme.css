@@ -286,3 +286,23 @@ footer p{color:#fff;font-size:14px}
 .titulo-cuenta{
   text-align:center;
 }
+.opcion{
+  background:#fff;
+  border:2px solid #e3e9f0;
+}
+.opcion-icono{
+  background:#e8f6fd;
+  color:#0099d8;
+}
+.opcion-icono svg{
+  width:44%;
+  height:44%;
+}
+.opciones-cuenta.con-activa .opcion.activa{
+  border-color:#0099d8;
+  box-shadow:0 0 0 4px rgba(0,153,216,.18),0 18px 40px rgba(0,153,216,.28);
+}
+.opcion.activa .opcion-icono{
+  background:#0099d8;
+  color:#fff;
+}
