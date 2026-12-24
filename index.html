@@ -33,41 +33,48 @@
     <h2>Planes</h2>
     <p>Paga solo por el evento que vas a organizar. Sin mensualidad.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px;text-align:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px">
+      <button id="btn-ind" onclick="verPlanes('ind')" style="border:2px solid #00ABE8;border-radius:12px;padding:20px;background:#fff;cursor:pointer">
+        <b>DEPORTES INDIVIDUALES</b><br>
+        <small>Culturismo, Powerlifting, Artes Marciales</small>
+      </button>
+      <button id="btn-col" onclick="verPlanes('col')" style="border:1px solid #E5E7EB;border-radius:12px;padding:20px;background:#fff;cursor:pointer">
+        <b>DEPORTES COLECTIVOS</b><br>
+        <small>Fútbol, Volleyball, Ecuavoley</small>
+      </button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px">
 
       <div style="border:1px solid #E5E7EB;border-radius:12px;padding:20px">
-        <b>PEQUEÑO</b>
-        <h3 style="font-size:32px;margin:10px 0">$30</h3>
-        <p>1 evento<br>Hasta 30 atletas</p>
-        <a href="login.html?plan=pequeno" class="btn-cuenta" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
+        <b>BÁSICO</b><h3 style="font-size:32px;margin:10px 0">$30</h3>
+        <p>1 evento<br><span class="cupo" data-ind="Hasta 30 atletas" data-col="Hasta 8 equipos">Hasta 30 atletas</span></p>
+        <a href="login.html?plan=basico" class="btn-cuenta plan-link" data-plan="basico" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
       </div>
 
       <div style="border:2px solid #00ABE8;border-radius:12px;padding:20px">
-        <b>MEDIANO</b><br><small style="color:#00ABE8"><b>EL MÁS ELEGIDO</b></small>
+        <b>PLUS</b><br><small style="color:#00ABE8"><b>EL MÁS ELEGIDO</b></small>
         <h3 style="font-size:32px;margin:10px 0">$50</h3>
-        <p>1 evento<br>Hasta 60 atletas</p>
-        <a href="login.html?plan=mediano" class="btn-cuenta" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
+        <p>1 evento<br><span class="cupo" data-ind="Hasta 60 atletas" data-col="Hasta 16 equipos">Hasta 60 atletas</span></p>
+        <a href="login.html?plan=plus" class="btn-cuenta plan-link" data-plan="plus" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
       </div>
 
       <div style="border:1px solid #E5E7EB;border-radius:12px;padding:20px">
-        <b>GRANDE</b>
-        <h3 style="font-size:32px;margin:10px 0">$70</h3>
-        <p>1 evento<br>Hasta 100 atletas</p>
-        <a href="login.html?plan=grande" class="btn-cuenta" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
+        <b>ÉLITE</b><h3 style="font-size:32px;margin:10px 0">$70</h3>
+        <p>1 evento<br><span class="cupo" data-ind="Hasta 100 atletas" data-col="Hasta 24 equipos">Hasta 100 atletas</span></p>
+        <a href="login.html?plan=elite" class="btn-cuenta plan-link" data-plan="elite" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
       </div>
 
       <div style="border:1px solid #E5E7EB;border-radius:12px;padding:20px">
-        <b>PRO</b>
-        <h3 style="font-size:32px;margin:10px 0">$90</h3>
-        <p>1 evento<br>Atletas ilimitados</p>
-        <a href="login.html?plan=pro" class="btn-cuenta" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
+        <b>PRO</b><h3 style="font-size:32px;margin:10px 0">$90</h3>
+        <p>1 evento<br><span class="cupo" data-ind="Más de 100 atletas" data-col="Más de 24 equipos">Más de 100 atletas</span></p>
+        <a href="login.html?plan=pro" class="btn-cuenta plan-link" data-plan="pro" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
       </div>
 
       <div style="border:1px solid #0B1A2E;border-radius:12px;padding:20px;background:#0B1A2E;color:#fff">
-        <b>ANUAL</b>
-        <h3 style="font-size:32px;margin:10px 0">$299</h3>
+        <b>ANUAL</b><h3 style="font-size:32px;margin:10px 0">$299</h3>
         <p style="color:#fff">Eventos ilimitados<br>Por 12 meses</p>
-        <a href="login.html?plan=anual" class="btn-cuenta" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
+        <a href="login.html?plan=anual" class="btn-cuenta plan-link" data-plan="anual" style="display:inline-block;margin-top:14px">ELEGIR PLAN</a>
       </div>
 
     </div>
@@ -75,6 +82,18 @@
     <p style="margin-top:20px;font-size:14px">Paga por transferencia sin comisión, o con PayPhone / PayPal con activación automática. La comisión de la pasarela se suma al total.</p>
   </div>
 </section>
+
+<script>
+let tipoPlan = 'individual';
+function verPlanes(t){
+  tipoPlan = t === 'ind' ? 'individual' : 'colectivo';
+  document.querySelectorAll('.cupo').forEach(c => c.innerText = c.dataset[t]);
+  document.querySelectorAll('.plan-link').forEach(a => a.href = 'login.html?tipo=' + tipoPlan + '&plan=' + a.dataset.plan);
+  document.getElementById('btn-ind').style.border = t==='ind' ? '2px solid #00ABE8' : '1px solid #E5E7EB';
+  document.getElementById('btn-col').style.border = t==='col' ? '2px solid #00ABE8' : '1px solid #E5E7EB';
+}
+verPlanes('ind');
+</script>
 <section id="contacto" style="padding-top:0"><div class="card"><h2>Contacto</h2><p>¿Organizas un campeonato? Hablemos.</p><div class="contacto"><a class="green" href="https://wa.me/593987144752" target="_blank">WhatsApp: 0987144752</a><a href="https://wa.me/593987144752" target="_blank">Quito - Ecuador</a></div></div></section>
 <footer>Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
 <script>
