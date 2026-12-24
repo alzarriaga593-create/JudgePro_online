@@ -108,6 +108,6 @@ footer p{color:#fff;font-size:14px}
   nav a{font-size:11px}
 }
 /* Planes: alinear botones ELEGIR PLAN abajo */
-#planes .card>div:nth-of-type(2)>div{display:flex;flex-direction:column;align-items:center}
+#planes .card>div:nth-of-type(2)>div{display:flex;flex-direction:column;align-items:center;height:100%;box-sizing:border-box}
 #planes .plan-link{margin-top:auto!important;white-space:nowrap}
 #planes .card>div:nth-of-type(2) p{margin-bottom:14px}
