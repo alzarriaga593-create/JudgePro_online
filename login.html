@@ -114,24 +114,32 @@ const OJO_CERRADO = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" str
     setTimeout(()=>{ window.location.href = "cuenta_cliente.html"; }, 800);
   }
 
-  async function crearCuenta(){
+   async function crearCuenta(){
     const nombre = document.getElementById('nombre-reg').value.trim();
     const correo = document.getElementById('correo-reg').value.trim();
     const clave = document.getElementById('clave-reg').value;
     const clave2 = document.getElementById('clave2-reg').value;
     const msg = document.getElementById('msg-reg');
+    const btn = document.getElementById('btn-crear');
     if(!nombre || !correo || !clave || !clave2){ msg.innerText='Llena todos los campos'; return; }
     if(clave !== clave2){ msg.innerText='Las contraseñas no coinciden'; return; }
     if(clave.length < 6){ msg.innerText='La contraseña debe tener mínimo 6 caracteres'; return; }
-    msg.innerText='Creando cuenta...';
+    btn.disabled = true;
+    btn.innerText = 'CREANDO CUENTA...';
+    msg.innerText='';
     try{
       const { data, error } = await sb.auth.signUp({ email: correo, password: clave });
-      if(error){ msg.innerText = 'Error registro: ' + error.message; return; }
-      if(!data.user || !data.user.identities || data.user.identities.length === 0){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; return; }
+      if(error){ msg.innerText = 'Error registro: ' + error.message; btn.disabled=false; btn.innerText='CREAR CUENTA'; return; }
+      if(!data.user || !data.user.identities || data.user.identities.length === 0){ msg.innerText='Ese correo ya está registrado. Entra en INICIAR SESIÓN.'; btn.disabled=false; btn.innerText='CREAR CUENTA'; return; }
       const { error: errorPerfil } = await sb.from('profiles').insert({ id: data.user.id, nombre_completo: nombre, correo: correo, rol: 'ORGANIZADOR' });
-      if(errorPerfil){ msg.innerText = 'Error perfil: ' + errorPerfil.message; return; }
-      msg.innerText='Cuenta creada. Revisa tu correo y luego entra en INICIAR SESIÓN.';
-    }catch(e){ msg.innerText='Error: ' + e.message; }
+      if(errorPerfil){ msg.innerText = 'Error perfil: ' + errorPerfil.message; btn.disabled=false; btn.innerText='CREAR CUENTA'; return; }
+      document.getElementById('modal-exito').classList.remove('oculto');
+    }catch(e){ msg.innerText='Error: ' + e.message; btn.disabled=false; btn.innerText='CREAR CUENTA'; }
+  }
+
+  function cerrarModalExito(){
+    document.getElementById('modal-exito').classList.add('oculto');
+    mostrarPanel('login');
   }
 </script>
 </body>
