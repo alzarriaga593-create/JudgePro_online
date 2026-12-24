@@ -283,3 +283,6 @@ footer p{color:#fff;font-size:14px}
 @media (max-width:800px){
   .opciones-cuenta{grid-template-columns:1fr}
 }
+.titulo-cuenta{
+  text-align:center;
+}
