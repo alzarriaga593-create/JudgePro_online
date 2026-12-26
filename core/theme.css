@@ -212,6 +212,12 @@ footer p{color:#fff;font-size:14px}
   align-items:stretch;
   margin:24px 0;
 }
+#vista-planes{
+  grid-column:1 / -1;
+  background:none;
+  padding:0;
+  opacity:1;
+}
 .opcion{
   border-radius:20px;
   padding:22px;
