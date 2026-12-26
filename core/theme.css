@@ -204,9 +204,6 @@ footer p{color:#fff;font-size:14px}
   padding:60px 20px;
   max-width:1200px;
   margin:40px auto;
-  background:#fff;
-  border-radius:16px;
-  box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 #planes .card>div:nth-of-type(2)>div{display:flex;flex-direction:column;align-items:center;height:100%;box-sizing:border-box}
 #planes .plan-link{margin-top:auto!important;white-space:nowrap}
