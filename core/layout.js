@@ -104,3 +104,16 @@ function volverCuenta(){
     if(t.id !== 'vista-planes') t.hidden = false;
   });
 }
+// ========== TIPO DE PLAN: INDIVIDUAL / COLECTIVO ==========
+let tipoPlan = 'individual';
+
+function verPlanes(t){
+  tipoPlan = t === 'ind' ? 'individual' : 'colectivo';
+  document.querySelectorAll('.cupo').forEach(c => c.innerText = c.dataset[t]);
+  document.querySelectorAll('.plan-link').forEach(a => a.href = 'login.html?tipo=' + tipoPlan + '&plan=' + a.dataset.plan);
+  const bi = document.getElementById('btn-ind'), bc = document.getElementById('btn-col');
+  bi.style.background = t === 'ind' ? '#00ABE8' : '#F6F7F9';
+  bc.style.background = t === 'col' ? '#00ABE8' : '#F6F7F9';
+  bi.style.color = t === 'ind' ? '#fff' : '#0B1A2E';
+  bc.style.color = t === 'col' ? '#fff' : '#0B1A2E';
+}
