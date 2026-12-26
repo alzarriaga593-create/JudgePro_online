@@ -222,11 +222,6 @@ footer p{color:#fff;font-size:14px}
 }
 #vista-planes{
   grid-column:1 / -1;
-  background:none;
-  padding:0;
-  opacity:1;
-  border:none;
-  box-shadow:none;
   position:relative;
 }
 .btn-volver{
@@ -318,10 +313,12 @@ footer p{color:#fff;font-size:14px}
   display:block;
 }
 @media (max-width:800px){
-  .opciones-cuenta{grid-template-columns:1fr}
+.opciones-cuenta{grid-template-columns:1fr}
 }
 .titulo-cuenta{
-  text-align:center;
+text-align:center;
+margin:20px 0 0;
+}
 }
 .opcion{
   background:#fff;
