@@ -205,6 +205,28 @@ footer p{color:#fff;font-size:14px}
   max-width:1200px;
   margin:40px auto;
 }
+.tipo-planes{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:10px;
+}
+.btn-tipo{
+  border:1px solid #E5E7EB;
+  border-radius:12px;
+  padding:22px;
+  background:#F6F7F9;
+  color:#0B1A2E;
+  cursor:pointer;
+}
+.btn-tipo b{
+  font-size:18px;
+}
+.btn-tipo.activo{
+  background:#00ABE8;
+  border-color:#00ABE8;
+  color:#fff;
+}
 #planes .card>div:nth-of-type(2)>div{display:flex;flex-direction:column;align-items:center;height:100%;box-sizing:border-box}
 #planes .plan-link{margin-top:auto!important;white-space:nowrap}
 #planes .card>div:nth-of-type(2) p{margin-bottom:14px}
