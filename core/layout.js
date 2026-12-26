@@ -95,6 +95,7 @@ async function mostrarPlanes(event){
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const planes = doc.getElementById('planes');
   document.getElementById('planes-traidos').appendChild(planes);
+  verPlanes('ind');
   planesCargados = true;
 }
 
