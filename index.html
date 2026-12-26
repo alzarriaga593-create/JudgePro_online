@@ -33,13 +33,13 @@
     <h2>Planes</h2>
     <p>Paga solo por el evento que vas a organizar. Sin mensualidad.</p>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px">
-  <button id="btn-ind" onclick="verPlanes('ind')" style="border:none;border-radius:12px;padding:22px;background:#00ABE8;color:#fff;cursor:pointer">
-    <b style="font-size:18px">DEPORTES INDIVIDUALES</b><br>
+<div class="tipo-planes">
+  <button id="btn-ind" class="btn-tipo activo" onclick="verPlanes('ind')">
+    <b>DEPORTES INDIVIDUALES</b><br>
     <small>Culturismo, Powerlifting, Artes Marciales</small>
   </button>
-  <button id="btn-col" onclick="verPlanes('col')" style="border:1px solid #E5E7EB;border-radius:12px;padding:22px;background:#F6F7F9;color:#0B1A2E;cursor:pointer">
-    <b style="font-size:18px">DEPORTES COLECTIVOS</b><br>
+  <button id="btn-col" class="btn-tipo" onclick="verPlanes('col')">
+    <b>DEPORTES COLECTIVOS</b><br>
     <small>Fútbol</small>
   </button>
 </div>
