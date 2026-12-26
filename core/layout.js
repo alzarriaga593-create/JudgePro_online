@@ -81,3 +81,26 @@ document.querySelectorAll('.msg').forEach(function(msg){
     msg.appendChild(btn);
   }).observe(msg, { childList:true, characterData:true, subtree:true });
 });
+// ========== PLANES DENTRO DE MI CUENTA ==========
+// Trae la sección de planes desde index.html sin salir de la cuenta
+let planesCargados = false;
+
+async function mostrarPlanes(event){
+  event.preventDefault();
+  document.querySelectorAll('.opcion').forEach(function(t){ t.hidden = true; });
+  document.getElementById('vista-planes').hidden = false;
+  if(planesCargados) return;
+  const respuesta = await fetch('index.html');
+  const html = await respuesta.text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const planes = doc.getElementById('planes');
+  document.getElementById('planes-traidos').appendChild(planes);
+  planesCargados = true;
+}
+
+function volverCuenta(){
+  document.getElementById('vista-planes').hidden = true;
+  document.querySelectorAll('.opcion').forEach(function(t){
+    if(t.id !== 'vista-planes') t.hidden = false;
+  });
+}
