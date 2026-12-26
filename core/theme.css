@@ -218,6 +218,18 @@ footer p{color:#fff;font-size:14px}
   padding:0;
   opacity:1;
 }
+.btn-volver{
+  background:var(--celeste);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 18px;
+  font-weight:700;
+  cursor:pointer;
+}
+#planes-traidos #planes{
+  padding:10px 20px;
+}
 .opcion{
   border-radius:20px;
   padding:22px;
