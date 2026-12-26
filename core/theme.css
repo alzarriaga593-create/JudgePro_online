@@ -244,6 +244,7 @@ footer p{color:#fff;font-size:14px}
 }
 #planes-traidos #planes{
   padding:15px 20px;
+  margin:0 auto;
 }
 .opciones-cuenta:has(> #vista-planes:not([hidden])){
   margin-top:15px;
