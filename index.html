@@ -82,22 +82,6 @@
     <p style="margin-top:20px;font-size:14px">Paga por transferencia sin comisión, o con PayPhone / PayPal con activación automática. La comisión de la pasarela se suma al total.</p>
   </div>
 </section>
-
-<script>
-let tipoPlan = 'individual';
-function verPlanes(t){
-  tipoPlan = t === 'ind' ? 'individual' : 'colectivo';
-  document.querySelectorAll('.cupo').forEach(c => c.innerText = c.dataset[t]);
-  document.querySelectorAll('.plan-link').forEach(a => a.href = 'login.html?tipo=' + tipoPlan + '&plan=' + a.dataset.plan);
-  const bi=document.getElementById('btn-ind'), bc=document.getElementById('btn-col');
-  bi.style.background = t==='ind' ? '#00ABE8' : '#F6F7F9';
-  bc.style.background = t==='col' ? '#00ABE8' : '#F6F7F9';
-  bi.style.color = t==='ind' ? '#fff' : '#0B1A2E';
-  bc.style.background = t==='col' ? '#00ABE8' : '#F6F7F9';
-  bc.style.color = t==='col' ? '#fff' : '#0B1A2E';
-}
-verPlanes('ind');
-</script>
 <section id="contacto" style="padding-top:0"><div class="card"><h2>Contacto</h2><p>¿Organizas un campeonato? Hablemos.</p><div class="contacto"><a class="green" href="https://wa.me/593987144752" target="_blank">WhatsApp: 0987144752</a><a href="https://wa.me/593987144752" target="_blank">Quito - Ecuador</a></div></div></section>
 <footer>Desarrollado por <b>Fernando A. Arriaga</b> creador y propietario.<br>© 2026 JudgePro - Todos los derechos reservados</footer>
 <script>
