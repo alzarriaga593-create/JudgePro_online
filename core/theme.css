@@ -217,9 +217,11 @@ footer p{color:#fff;font-size:14px}
   background:none;
   padding:0;
   opacity:1;
+  border:none;
+  box-shadow:none;
 }
 .btn-volver{
-  background:var(--celeste);
+  background:#0aa5e8;
   color:#fff;
   border:none;
   border-radius:8px;
