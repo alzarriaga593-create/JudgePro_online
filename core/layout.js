@@ -66,3 +66,18 @@ if(footerEl){
     <p>© 2026 JudgePro - Todos los derechos reservados</p>
   </footer>`;
 }
+// ========== MENSAJE EMERGENTE ==========
+// Detecta cuando un .msg recibe texto y le agrega el botón Aceptar
+const textosCarga = ['Cargando...', 'Creando cuenta...', 'Bienvenido. Entrando...'];
+
+document.querySelectorAll('.msg').forEach(function(msg){
+  new MutationObserver(function(){
+    const texto = msg.textContent.trim();
+    if(!texto || textosCarga.includes(texto)) return;
+    if(msg.querySelector('button')) return;
+    const btn = document.createElement('button');
+    btn.textContent = 'Aceptar';
+    btn.onclick = function(){ msg.textContent = ''; };
+    msg.appendChild(btn);
+  }).observe(msg, { childList:true, characterData:true, subtree:true });
+});
