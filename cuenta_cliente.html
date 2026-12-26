@@ -111,7 +111,7 @@ async function cargarDatosHeader(){
     correo = perfil.correo || correo;
   }
 
-  document.getElementById('header-bienvenido').innerText = 'Bienvenido, ' + nombre;
+  document.getElementById('header-bienvenido').innerText = 'Bienvenido, ' + nombre.split(' ')[0];
   document.getElementById('menu-nombre').innerText = nombre;
   document.getElementById('menu-correo').innerText = correo;
 }
