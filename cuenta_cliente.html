@@ -20,8 +20,7 @@
       <span class="opcion-titulo">Mis planes</span>
     </button>
     <div class="opcion-menu">
-      <a href="index.html#planes">Tipos de planes</a>
-      <a href="#">Adquirir nuevo plan</a>
+      <a href="#" onclick="mostrarPlanes(event)">Adquirir nuevo plan</a>
       <a href="#">Renovar plan actual</a>
     </div>
   </article>
@@ -35,7 +34,6 @@
       <a href="#">Crear nueva competencia</a>
     </div>
   </article>
-
   <article class="opcion" data-opcion="competencias">
     <button type="button" class="opcion-cabecera" onclick="elegirOpcion(this)">
     <span class="opcion-icono">🏟️</span>  
@@ -46,12 +44,13 @@
       <a href="#">Competencias en curso</a>
     </div>
   </article>
-
+<article class="opcion" id="vista-planes" hidden>
+  <button type="button" class="btn-primary-full" onclick="volverCuenta()">← Volver a Mi cuenta</button>
+  <div id="planes-traidos"></div>
+</article>
 </section>
 </main>
-
 <div id="footer"></div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="core/config.js"></script>
 <script src="core/layout.js"></script>
