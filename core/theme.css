@@ -243,6 +243,10 @@ footer p{color:#fff;font-size:14px}
   grid-column:1 / -1;
   position:relative;
 }
+#vista-planes #planes{
+  padding-top:24px;
+  margin-top:0;
+}
 .btn-volver{
   background:#0aa5e8;
   color:#fff;
