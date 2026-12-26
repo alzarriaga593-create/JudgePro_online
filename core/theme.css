@@ -316,9 +316,8 @@ footer p{color:#fff;font-size:14px}
 .opciones-cuenta{grid-template-columns:1fr}
 }
 .titulo-cuenta{
-text-align:center;
-margin:20px 0 0;
-}
+  text-align:center;
+  margin:20px 0 0;
 }
 .opcion{
   background:#fff;
